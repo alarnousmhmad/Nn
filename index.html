@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ختمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#0b3a30;--g2:#14594a;--gold:#d4af5f;--ink:#f6f1e3;--mute:#cfd8cf;--bad:#ff9b8a}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:'Readex Pro',system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(900px 500px at 85% -10%,#d4af5f55,transparent 60%),linear-gradient(160deg,var(--g1),var(--g2) 55%,#0a2b24) fixed;
+ padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:18px}
+h1{font-size:26px;font-weight:600}h2{font-size:18px;font-weight:600;margin-bottom:10px}
+small,.mute{color:var(--mute);font-size:13px}
+.glass{background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.38);
+ box-shadow:inset 0 1.5px 1px rgb(255 255 255/.10),inset 0 -1px 1px rgb(255 255 255/.25),inset 0 0 20px rgb(255 255 255/.16),0 18px 40px rgb(0 0 0/.35);
+ -webkit-backdrop-filter:blur(8px) saturate(165%);backdrop-filter:blur(8px) saturate(165%);border-radius:22px}
+.card{padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+input,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:14px;border:1px solid rgb(255 255 255/.3);background:rgb(0 0 0/.22);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid rgb(255 255 255/.38);color:var(--ink);background:rgb(255 255 255/.14);padding:11px 18px;border-radius:999px}
+button.main{background:var(--gold);color:#2a2108;border-color:var(--gold);font-weight:600}
+button.full{width:100%;margin-top:8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{height:10px;border-radius:99px;background:rgb(0 0 0/.3);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f3dc9a);border-radius:99px;transition:width .5s}
+nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav div{display:flex;gap:4px;padding:6px;border-radius:999px;width:100%;max-width:420px}
+nav button{flex:1;border:0;background:none;padding:10px 4px}
+nav button.on{background:rgb(255 255 255/.22)}
+.quran{font-family:'Amiri Quran',serif;font-size:var(--fs,26px);line-height:2.3;text-align:justify;padding:20px 18px}
+.quran b{color:var(--gold);font-weight:400;font-size:.8em}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:18px}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;background:rgb(0 0 0/.25)}
+.hide{display:none!important}
+.big{font-size:42px;font-weight:600;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="setup" class="wrap hide"><div class="glass card"><h2>إعداد Firebase</h2><p>افتح الملف وبدّل <code>firebaseConfig</code> ببيانات مشروعك من Firebase Console.</p></div></div>
+
+<div id="auth" class="wrap hide">
+  <h1 style="margin:40px 0 4px">ختمة</h1>
+  <p class="mute" style="margin-bottom:20px">اقرأ مع أهلك وأصحابك، ورد يومي وختمة جماعية.</p>
+  <div class="glass card">
+    <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+    <input id="pw" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" autocomplete="current-password">
+    <button class="main full" id="login">دخول</button>
+    <button class="full" id="signup">إنشاء حساب</button>
+    <button class="full" id="google">الدخول بحساب Google</button>
+    <div class="err" id="aerr"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap hide">
+  <section id="v-rooms"></section>
+  <section id="v-room" class="hide"></section>
+  <section id="v-read" class="hide"></section>
+  <section id="v-me" class="hide"></section>
+</div>
+
+<nav id="nav" class="hide"><div class="glass">
+  <button data-t="rooms" class="on">الغرف</button>
+  <button data-t="read">المصحف</button>
+  <button data-t="me">حسابي</button>
+</div></nav>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,getDocs,setDoc,updateDoc,onSnapshot,query,where,limit,arrayUnion,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ===== بيانات مشروعك في Firebase =====
+const firebaseConfig = {
+  apiKey: "AIzaSyCVdyhGgh-lPn1DZKXOBNYfR7hCRrj6peQ",
+  authDomain: "khatma-8bd3a.firebaseapp.com",
+  projectId: "khatma-8bd3a",
+  storageBucket: "khatma-8bd3a.firebasestorage.app",
+  messagingSenderId: "208627984669",
+  appId: "1:208627984669:web:b18336978a4934f7f259f4"
+};
+// =====================================
+
+const $=s=>document.querySelector(s);
+const show=(id,on=true)=>$(id).classList.toggle('hide',!on);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const PAGES=604;
+
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey==="YOUR_API_KEY"){show('#setup');throw 0}
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let me=null,unsubs=[],page=+localStorage.getItem('lastPage')||1,fs=+localStorage.getItem('fs')||26;
+
+/* ---------- الدخول ---------- */
+const msg=e=>({'auth/invalid-credential':'البريد أو كلمة السر غلط','auth/email-already-in-use':'هذا البريد مسجّل من قبل','auth/weak-password':'كلمة السر ضعيفة','auth/invalid-email':'البريد غير صحيح'}[e.code]||'صار خطأ، جرّب مرة ثانية');
+const tryAuth=async f=>{try{await f()}catch(e){$('#aerr').textContent=msg(e)}};
+$('#login').onclick=()=>tryAuth(()=>signInWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
+$('#signup').onclick=()=>tryAuth(()=>createUserWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
+$('#google').onclick=()=>tryAuth(()=>signInWithPopup(auth,new GoogleAuthProvider()));
+onAuthStateChanged(auth,u=>{
+  me=u;show('#auth',!u);show('#app',!!u);show('#nav',!!u);
+  if(u){tab('rooms')}else{unsubs.forEach(f=>f());unsubs=[]}
+});
+
+/* ---------- التبويبات ---------- */
+const views=['rooms','room','read','me'];
+function tab(t){
+  unsubs.forEach(f=>f());unsubs=[];
+  views.forEach(v=>show('#v-'+v,v===t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(t==='room'&&b.dataset.t==='rooms')));
+  ({rooms:rooms,read:()=>reader(page),me:profile})[t]?.();
+  scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ---------- الغرف ---------- */
+async function rooms(){
+  const v=$('#v-rooms');
+  v.innerHTML=`<h1 style="margin:14px 0">غرفي</h1><div id="mine"></div>
+  <div class="glass card"><h2>غرفة جديدة</h2>
+   <input id="rn" placeholder="اسم الغرفة">
+   <select id="rt"><option value="1">عامة: أي حدا ينضم</option><option value="0">خاصة: برمز دعوة</option></select>
+   <input id="rd" type="number" min="1" max="604" value="20" placeholder="عدد الصفحات باليوم">
+   <small>20 صفحة باليوم = ختمة بـ 31 يوم تقريباً</small>
+   <button class="main full" id="mk">إنشاء الغرفة</button></div>
+  <div class="glass card"><h2>انضم برمز</h2><input id="jc" placeholder="رمز الدعوة" maxlength="6" style="text-transform:uppercase">
+   <button class="full" id="jn">انضمام</button><div class="err" id="jerr"></div></div>
+  <h2 style="margin-top:20px">غرف عامة</h2><div id="pub"></div>`;
+  const card=(r,id)=>`<div class="glass card" data-id="${id}" style="cursor:pointer"><div class="row"><b>${esc(r.name)}</b><span class="tag">${r.public?'عامة':'خاصة'}</span></div>
+   <div class="bar"><i style="width:${Math.min(100,(r.totalRead%PAGES)/PAGES*100)}%"></i></div>
+   <small>${ar(r.members.length)} عضو · ${ar(Math.floor(r.totalRead/PAGES))} ختمة · ${ar(r.dailyPages)} صفحة باليوم</small></div>`;
+  const bind=el=>el.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>openRoom(c.dataset.id));
+  const mine=await getDocs(query(collection(db,'rooms'),where('members','array-contains',me.uid)));
+  $('#mine').innerHTML=mine.empty?'<p class="mute" style="margin-bottom:14px">ما إنت بأي غرفة بعد. أنشئ وحدة أو انضم.</p>':mine.docs.map(d=>card(d.data(),d.id)).join('');bind($('#mine'));
+  const pub=await getDocs(query(collection(db,'rooms'),where('public','==',true),limit(20)));
+  $('#pub').innerHTML=pub.empty?'<p class="mute">لا يوجد غرف عامة بعد.</p>':pub.docs.map(d=>card(d.data(),d.id)).join('');bind($('#pub'));
+  $('#mk').onclick=async()=>{
+    const name=$('#rn').value.trim();if(!name)return;
+    const ref=await addDoc(collection(db,'rooms'),{name,public:$('#rt').value==='1',code:Math.random().toString(36).slice(2,8).toUpperCase(),
+      dailyPages:Math.max(1,Math.min(604,+$('#rd').value||20)),owner:me.uid,members:[me.uid],totalRead:0,createdAt:serverTimestamp()});
+    await setDoc(doc(ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    openRoom(ref.id);
+  };
+  $('#jn').onclick=async()=>{
+    const c=$('#jc').value.trim().toUpperCase();
+    const s=await getDocs(query(collection(db,'rooms'),where('code','==',c),limit(1)));
+    if(s.empty){$('#jerr').textContent='الرمز غير صحيح';return}
+    await updateDoc(s.docs[0].ref,{members:arrayUnion(me.uid)});
+    await setDoc(doc(s.docs[0].ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    openRoom(s.docs[0].id);
+  };
+}
+
+async function openRoom(id){
+  tab('room');
+  const v=$('#v-room'),rref=doc(db,'rooms',id);
+  let room=null,mem=[];
+  const paint=()=>{
+    if(!room)return;
+    const joined=room.members.includes(me.uid),mine=mem.find(m=>m.id===me.uid);
+    const doneToday=mine&&mine.lastDay===day()&&mine.todayPages>=room.dailyPages;
+    const pos=((mine?.pagesRead||0)%PAGES)+1;
+    v.innerHTML=`<button id="bk" style="margin:14px 0">← رجوع</button>
+    <div class="glass card"><div class="row"><h1>${esc(room.name)}</h1><span class="tag">${room.public?'عامة':'خاصة'}</span></div>
+     <div class="bar"><i style="width:${(room.totalRead%PAGES)/PAGES*100}%"></i></div>
+     <small>الختمة ${ar(Math.floor(room.totalRead/PAGES)+1)} · ${ar(room.totalRead%PAGES)} من ٦٠٤ صفحة</small>
+     ${room.owner===me.uid||!room.public?`<p style="margin-top:10px">رمز الدعوة: <b style="letter-spacing:3px;color:var(--gold)">${room.code}</b> <button id="cp" style="padding:4px 12px">نسخ</button></p>`:''}</div>
+    ${joined?`<div class="glass card"><h2>وردك اليوم</h2>
+     <div class="big">${ar(room.dailyPages)} <span style="font-size:16px">صفحة</span></div>
+     <small>من صفحة ${ar(pos)} · سلسلتك ${ar(mine?.streak||0)} يوم</small>
+     <button class="full" id="go">افتح الورد بالمصحف</button>
+     <button class="main full" id="done" ${doneToday?'disabled':''}>${doneToday?'تقبّل الله، خلصت وردك اليوم':'خلصت وردي'}</button></div>`
+    :`<button class="main full" id="jr">انضم للغرفة</button>`}
+    <h2 style="margin-top:18px">الأعضاء</h2>
+    ${mem.sort((a,b)=>b.pagesRead-a.pagesRead).map(m=>`<div class="glass card row"><span>${esc(m.name)}${m.lastDay===day()&&m.todayPages>=room.dailyPages?' ✓':''}</span><small>${ar(m.pagesRead)} صفحة · ${ar(m.streak||0)} يوم</small></div>`).join('')}`;
+    $('#bk').onclick=()=>tab('rooms');
+    $('#cp')&&($('#cp').onclick=()=>navigator.clipboard?.writeText(room.code));
+    $('#jr')&&($('#jr').onclick=async()=>{
+      await updateDoc(rref,{members:arrayUnion(me.uid)});
+      await setDoc(doc(rref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    });
+    $('#go')&&($('#go').onclick=()=>{page=pos;tab('read')});
+    $('#done')&&($('#done').onclick=()=>finish(rref,room));
+  };
+  unsubs.push(onSnapshot(rref,s=>{room=s.data();paint()}));
+  unsubs.push(onSnapshot(collection(rref,'members'),s=>{mem=s.docs.map(d=>({id:d.id,...d.data()}));paint()}));
+}
+
+async function finish(rref,room){
+  const mref=doc(rref,'members',me.uid),today=day(),yest=day(new Date(Date.now()-864e5));
+  await runTransaction(db,async t=>{
+    const [rs,ms]=await Promise.all([t.get(rref),t.get(mref)]);
+    const m=ms.exists()?ms.data():{pagesRead:0,streak:0,todayPages:0,lastDay:''};
+    const dp=rs.data().dailyPages;
+    if(m.lastDay===today&&m.todayPages>=dp)return;
+    t.set(mref,{name:me.displayName||me.email.split('@')[0],pagesRead:m.pagesRead+dp,todayPages:dp,lastDay:today,
+      streak:m.lastDay===yest?m.streak+1:(m.lastDay===today?m.streak:1)});
+    t.update(rref,{totalRead:rs.data().totalRead+dp});
+  });
+}
+
+/* ---------- المصحف ---------- */
+async function reader(n){
+  page=Math.max(1,Math.min(PAGES,n));localStorage.setItem('lastPage',page);
+  const v=$('#v-read');
+  v.innerHTML=`<div class="row" style="margin:14px 0"><button id="nx">التالية ›</button><b>صفحة ${ar(page)}</b><button id="pv">‹ السابقة</button></div>
+  <div class="glass quran" id="qt" style="--fs:${fs}px">جاري التحميل…</div>
+  <div class="row" style="margin-top:12px"><button id="fm">أ−</button><input id="pn" type="number" min="1" max="604" value="${page}" style="width:90px;text-align:center"><button id="fp">أ+</button></div>`;
+  $('#nx').onclick=()=>reader(page+1);$('#pv').onclick=()=>reader(page-1);
+  $('#pn').onchange=e=>reader(+e.target.value);
+  $('#fm').onclick=()=>{fs=Math.max(18,fs-2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
+  $('#fp').onclick=()=>{fs=Math.min(48,fs+2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
+  try{
+    const key='p'+page;let d=localStorage.getItem(key);
+    if(!d){const r=await fetch(`https://api.alquran.cloud/v1/page/${page}/quran-uthmani`);d=JSON.stringify((await r.json()).data.ayahs.map(a=>[a.text,a.numberInSurah,a.surah.name,a.numberInSurah===1]));localStorage.setItem(key,d)}
+    $('#qt').innerHTML=JSON.parse(d).map(([t,n,s,first])=>(first?`<div style="text-align:center;color:var(--gold)">${esc(s)}</div>`:'')+`${esc(t)} <b>﴿${ar(n)}﴾</b> `).join('');
+  }catch{$('#qt').textContent='تعذّر تحميل الصفحة. تأكد من الاتصال وجرّب مرة ثانية.'}
+  if(me)setDoc(doc(db,'users',me.uid),{lastPage:page},{merge:true}).catch(()=>{});
+}
+
+/* ---------- حسابي ---------- */
+function profile(){
+  $('#v-me').innerHTML=`<h1 style="margin:14px 0">حسابي</h1><div class="glass card"><p>${esc(me.email)}</p><p class="mute">آخر صفحة قرأتها: ${ar(page)}</p>
+  <button class="full" id="out">تسجيل الخروج</button></div>`;
+  $('#out').onclick=()=>signOut(auth);
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ختمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#0b3a30;--g2:#14594a;--gold:#d4af5f;--ink:#f6f1e3;--mute:#cfd8cf;--bad:#ff9b8a}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:'Readex Pro',system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(900px 500px at 85% -10%,#d4af5f55,transparent 60%),linear-gradient(160deg,var(--g1),var(--g2) 55%,#0a2b24) fixed;
+ padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:18px}
+h1{font-size:26px;font-weight:600}h2{font-size:18px;font-weight:600;margin-bottom:10px}
+small,.mute{color:var(--mute);font-size:13px}
+.glass{background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.38);
+ box-shadow:inset 0 1.5px 1px rgb(255 255 255/.10),inset 0 -1px 1px rgb(255 255 255/.25),inset 0 0 20px rgb(255 255 255/.16),0 18px 40px rgb(0 0 0/.35);
+ -webkit-backdrop-filter:blur(8px) saturate(165%);backdrop-filter:blur(8px) saturate(165%);border-radius:22px}
+.card{padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+input,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:14px;border:1px solid rgb(255 255 255/.3);background:rgb(0 0 0/.22);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid rgb(255 255 255/.38);color:var(--ink);background:rgb(255 255 255/.14);padding:11px 18px;border-radius:999px}
+button.main{background:var(--gold);color:#2a2108;border-color:var(--gold);font-weight:600}
+button.full{width:100%;margin-top:8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{height:10px;border-radius:99px;background:rgb(0 0 0/.3);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f3dc9a);border-radius:99px;transition:width .5s}
+nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav div{display:flex;gap:4px;padding:6px;border-radius:999px;width:100%;max-width:420px}
+nav button{flex:1;border:0;background:none;padding:10px 4px}
+nav button.on{background:rgb(255 255 255/.22)}
+.quran{font-family:'Amiri Quran',serif;font-size:var(--fs,26px);line-height:2.3;text-align:justify;padding:20px 18px}
+.quran b{color:var(--gold);font-weight:400;font-size:.8em}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:18px}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;background:rgb(0 0 0/.25)}
+.hide{display:none!important}
+.big{font-size:42px;font-weight:600;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="setup" class="wrap hide"><div class="glass card"><h2>إعداد Firebase</h2><p>افتح الملف وبدّل <code>firebaseConfig</code> ببيانات مشروعك من Firebase Console.</p></div></div>
+
+<div id="auth" class="wrap hide">
+  <h1 style="margin:40px 0 4px">ختمة</h1>
+  <p class="mute" style="margin-bottom:20px">اقرأ مع أهلك وأصحابك، ورد يومي وختمة جماعية.</p>
+  <div class="glass card">
+    <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+    <input id="pw" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" autocomplete="current-password">
+    <button class="main full" id="login">دخول</button>
+    <button class="full" id="signup">إنشاء حساب</button>
+    <button class="full" id="google">الدخول بحساب Google</button>
+    <div class="err" id="aerr"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap hide">
+  <section id="v-rooms"></section>
+  <section id="v-room" class="hide"></section>
+  <section id="v-read" class="hide"></section>
+  <section id="v-me" class="hide"></section>
+</div>
+
+<nav id="nav" class="hide"><div class="glass">
+  <button data-t="rooms" class="on">الغرف</button>
+  <button data-t="read">المصحف</button>
+  <button data-t="me">حسابي</button>
+</div></nav>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,getDocs,setDoc,updateDoc,onSnapshot,query,where,limit,arrayUnion,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ===== بيانات مشروعك في Firebase =====
+const firebaseConfig = {
+  apiKey: "AIzaSyCVdyhGgh-lPn1DZKXOBNYfR7hCRrj6peQ",
+  authDomain: "khatma-8bd3a.firebaseapp.com",
+  projectId: "khatma-8bd3a",
+  storageBucket: "khatma-8bd3a.firebasestorage.app",
+  messagingSenderId: "208627984669",
+  appId: "1:208627984669:web:b18336978a4934f7f259f4"
+};
+// =====================================
+
+const $=s=>document.querySelector(s);
+const show=(id,on=true)=>$(id).classList.toggle('hide',!on);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const PAGES=604;
+
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey==="YOUR_API_KEY"){show('#setup');throw 0}
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let me=null,unsubs=[],page=+localStorage.getItem('lastPage')||1,fs=+localStorage.getItem('fs')||26;
+
+/* ---------- الدخول ---------- */
+const msg=e=>({'auth/invalid-credential':'البريد أو كلمة السر غلط','auth/email-already-in-use':'هذا البريد مسجّل من قبل','auth/weak-password':'كلمة السر ضعيفة','auth/invalid-email':'البريد غير صحيح'}[e.code]||'صار خطأ، جرّب مرة ثانية');
+const tryAuth=async f=>{try{await f()}catch(e){$('#aerr').textContent=msg(e)}};
+$('#login').onclick=()=>tryAuth(()=>signInWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
+$('#signup').onclick=()=>tryAuth(()=>createUserWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
+$('#google').onclick=()=>tryAuth(()=>signInWithPopup(auth,new GoogleAuthProvider()));
+onAuthStateChanged(auth,u=>{
+  me=u;show('#auth',!u);show('#app',!!u);show('#nav',!!u);
+  if(u){tab('rooms')}else{unsubs.forEach(f=>f());unsubs=[]}
+});
+
+/* ---------- التبويبات ---------- */
+const views=['rooms','room','read','me'];
+function tab(t){
+  unsubs.forEach(f=>f());unsubs=[];
+  views.forEach(v=>show('#v-'+v,v===t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(t==='room'&&b.dataset.t==='rooms')));
+  ({rooms:rooms,read:()=>reader(page),me:profile})[t]?.();
+  scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ---------- الغرف ---------- */
+async function rooms(){
+  const v=$('#v-rooms');
+  v.innerHTML=`<h1 style="margin:14px 0">غرفي</h1><div id="mine"></div>
+  <div class="glass card"><h2>غرفة جديدة</h2>
+   <input id="rn" placeholder="اسم الغرفة">
+   <select id="rt"><option value="1">عامة: أي حدا ينضم</option><option value="0">خاصة: برمز دعوة</option></select>
+   <input id="rd" type="number" min="1" max="604" value="20" placeholder="عدد الصفحات باليوم">
+   <small>20 صفحة باليوم = ختمة بـ 31 يوم تقريباً</small>
+   <button class="main full" id="mk">إنشاء الغرفة</button></div>
+  <div class="glass card"><h2>انضم برمز</h2><input id="jc" placeholder="رمز الدعوة" maxlength="6" style="text-transform:uppercase">
+   <button class="full" id="jn">انضمام</button><div class="err" id="jerr"></div></div>
+  <h2 style="margin-top:20px">غرف عامة</h2><div id="pub"></div>`;
+  const card=(r,id)=>`<div class="glass card" data-id="${id}" style="cursor:pointer"><div class="row"><b>${esc(r.name)}</b><span class="tag">${r.public?'عامة':'خاصة'}</span></div>
+   <div class="bar"><i style="width:${Math.min(100,(r.totalRead%PAGES)/PAGES*100)}%"></i></div>
+   <small>${ar(r.members.length)} عضو · ${ar(Math.floor(r.totalRead/PAGES))} ختمة · ${ar(r.dailyPages)} صفحة باليوم</small></div>`;
+  const bind=el=>el.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>openRoom(c.dataset.id));
+  const mine=await getDocs(query(collection(db,'rooms'),where('members','array-contains',me.uid)));
+  $('#mine').innerHTML=mine.empty?'<p class="mute" style="margin-bottom:14px">ما إنت بأي غرفة بعد. أنشئ وحدة أو انضم.</p>':mine.docs.map(d=>card(d.data(),d.id)).join('');bind($('#mine'));
+  const pub=await getDocs(query(collection(db,'rooms'),where('public','==',true),limit(20)));
+  $('#pub').innerHTML=pub.empty?'<p class="mute">لا يوجد غرف عامة بعد.</p>':pub.docs.map(d=>card(d.data(),d.id)).join('');bind($('#pub'));
+  $('#mk').onclick=async()=>{
+    const name=$('#rn').value.trim();if(!name)return;
+    const ref=await addDoc(collection(db,'rooms'),{name,public:$('#rt').value==='1',code:Math.random().toString(36).slice(2,8).toUpperCase(),
+      dailyPages:Math.max(1,Math.min(604,+$('#rd').value||20)),owner:me.uid,members:[me.uid],totalRead:0,createdAt:serverTimestamp()});
+    await setDoc(doc(ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    openRoom(ref.id);
+  };
+  $('#jn').onclick=async()=>{
+    const c=$('#jc').value.trim().toUpperCase();
+    const s=await getDocs(query(collection(db,'rooms'),where('code','==',c),limit(1)));
+    if(s.empty){$('#jerr').textContent='الرمز غير صحيح';return}
+    await updateDoc(s.docs[0].ref,{members:arrayUnion(me.uid)});
+    await setDoc(doc(s.docs[0].ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    openRoom(s.docs[0].id);
+  };
+}
+
+async function openRoom(id){
+  tab('room');
+  const v=$('#v-room'),rref=doc(db,'rooms',id);
+  let room=null,mem=[];
+  const paint=()=>{
+    if(!room)return;
+    const joined=room.members.includes(me.uid),mine=mem.find(m=>m.id===me.uid);
+    const doneToday=mine&&mine.lastDay===day()&&mine.todayPages>=room.dailyPages;
+    const pos=((mine?.pagesRead||0)%PAGES)+1;
+    v.innerHTML=`<button id="bk" style="margin:14px 0">← رجوع</button>
+    <div class="glass card"><div class="row"><h1>${esc(room.name)}</h1><span class="tag">${room.public?'عامة':'خاصة'}</span></div>
+     <div class="bar"><i style="width:${(room.totalRead%PAGES)/PAGES*100}%"></i></div>
+     <small>الختمة ${ar(Math.floor(room.totalRead/PAGES)+1)} · ${ar(room.totalRead%PAGES)} من ٦٠٤ صفحة</small>
+     ${room.owner===me.uid||!room.public?`<p style="margin-top:10px">رمز الدعوة: <b style="letter-spacing:3px;color:var(--gold)">${room.code}</b> <button id="cp" style="padding:4px 12px">نسخ</button></p>`:''}</div>
+    ${joined?`<div class="glass card"><h2>وردك اليوم</h2>
+     <div class="big">${ar(room.dailyPages)} <span style="font-size:16px">صفحة</span></div>
+     <small>من صفحة ${ar(pos)} · سلسلتك ${ar(mine?.streak||0)} يوم</small>
+     <button class="full" id="go">افتح الورد بالمصحف</button>
+     <button class="main full" id="done" ${doneToday?'disabled':''}>${doneToday?'تقبّل الله، خلصت وردك اليوم':'خلصت وردي'}</button></div>`
+    :`<button class="main full" id="jr">انضم للغرفة</button>`}
+    <h2 style="margin-top:18px">الأعضاء</h2>
+    ${mem.sort((a,b)=>b.pagesRead-a.pagesRead).map(m=>`<div class="glass card row"><span>${esc(m.name)}${m.lastDay===day()&&m.todayPages>=room.dailyPages?' ✓':''}</span><small>${ar(m.pagesRead)} صفحة · ${ar(m.streak||0)} يوم</small></div>`).join('')}`;
+    $('#bk').onclick=()=>tab('rooms');
+    $('#cp')&&($('#cp').onclick=()=>navigator.clipboard?.writeText(room.code));
+    $('#jr')&&($('#jr').onclick=async()=>{
+      await updateDoc(rref,{members:arrayUnion(me.uid)});
+      await setDoc(doc(rref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    });
+    $('#go')&&($('#go').onclick=()=>{page=pos;tab('read')});
+    $('#done')&&($('#done').onclick=()=>finish(rref,room));
+  };
+  unsubs.push(onSnapshot(rref,s=>{room=s.data();paint()}));
+  unsubs.push(onSnapshot(collection(rref,'members'),s=>{mem=s.docs.map(d=>({id:d.id,...d.data()}));paint()}));
+}
+
+async function finish(rref,room){
+  const mref=doc(rref,'members',me.uid),today=day(),yest=day(new Date(Date.now()-864e5));
+  await runTransaction(db,async t=>{
+    const [rs,ms]=await Promise.all([t.get(rref),t.get(mref)]);
+    const m=ms.exists()?ms.data():{pagesRead:0,streak:0,todayPages:0,lastDay:''};
+    const dp=rs.data().dailyPages;
+    if(m.lastDay===today&&m.todayPages>=dp)return;
+    t.set(mref,{name:me.displayName||me.email.split('@')[0],pagesRead:m.pagesRead+dp,todayPages:dp,lastDay:today,
+      streak:m.lastDay===yest?m.streak+1:(m.lastDay===today?m.streak:1)});
+    t.update(rref,{totalRead:rs.data().totalRead+dp});
+  });
+}
+
+/* ---------- المصحف ---------- */
+async function reader(n){
+  page=Math.max(1,Math.min(PAGES,n));localStorage.setItem('lastPage',page);
+  const v=$('#v-read');
+  v.innerHTML=`<div class="row" style="margin:14px 0"><button id="nx">التالية ›</button><b>صفحة ${ar(page)}</b><button id="pv">‹ السابقة</button></div>
+  <div class="glass quran" id="qt" style="--fs:${fs}px">جاري التحميل…</div>
+  <div class="row" style="margin-top:12px"><button id="fm">أ−</button><input id="pn" type="number" min="1" max="604" value="${page}" style="width:90px;text-align:center"><button id="fp">أ+</button></div>`;
+  $('#nx').onclick=()=>reader(page+1);$('#pv').onclick=()=>reader(page-1);
+  $('#pn').onchange=e=>reader(+e.target.value);
+  $('#fm').onclick=()=>{fs=Math.max(18,fs-2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
+  $('#fp').onclick=()=>{fs=Math.min(48,fs+2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
+  try{
+    const key='p'+page;let d=localStorage.getItem(key);
+    if(!d){const r=await fetch(`https://api.alquran.cloud/v1/page/${page}/quran-uthmani`);d=JSON.stringify((await r.json()).data.ayahs.map(a=>[a.text,a.numberInSurah,a.surah.name,a.numberInSurah===1]));localStorage.setItem(key,d)}
+    $('#qt').innerHTML=JSON.parse(d).map(([t,n,s,first])=>(first?`<div style="text-align:center;color:var(--gold)">${esc(s)}</div>`:'')+`${esc(t)} <b>﴿${ar(n)}﴾</b> `).join('');
+  }catch{$('#qt').textContent='تعذّر تحميل الصفحة. تأكد من الاتصال وجرّب مرة ثانية.'}
+  if(me)setDoc(doc(db,'users',me.uid),{lastPage:page},{merge:true}).catch(()=>{});
+}
+
+/* ---------- حسابي ---------- */
+function profile(){
+  $('#v-me').innerHTML=`<h1 style="margin:14px 0">حسابي</h1><div class="glass card"><p>${esc(me.email)}</p><p class="mute">آخر صفحة قرأتها: ${ar(page)}</p>
+  <button class="full" id="out">تسجيل الخروج</button></div>`;
+  $('#out').onclick=()=>signOut(auth);
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ختمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#0b3a30;--g2:#14594a;--gold:#d4af5f;--ink:#f6f1e3;--mute:#cfd8cf;--bad:#ff9b8a}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:'Readex Pro',system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(900px 500px at 85% -10%,#d4af5f55,transparent 60%),linear-gradient(160deg,var(--g1),var(--g2) 55%,#0a2b24) fixed;
+ padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:18px}
+h1{font-size:26px;font-weight:600}h2{font-size:18px;font-weight:600;margin-bottom:10px}
+small,.mute{color:var(--mute);font-size:13px}
+.glass{background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.38);
+ box-shadow:inset 0 1.5px 1px rgb(255 255 255/.10),inset 0 -1px 1px rgb(255 255 255/.25),inset 0 0 20px rgb(255 255 255/.16),0 18px 40px rgb(0 0 0/.35);
+ -webkit-backdrop-filter:blur(8px) saturate(165%);backdrop-filter:blur(8px) saturate(165%);border-radius:22px}
+.card{padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+input,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:14px;border:1px solid rgb(255 255 255/.3);background:rgb(0 0 0/.22);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid rgb(255 255 255/.38);color:var(--ink);background:rgb(255 255 255/.14);padding:11px 18px;border-radius:999px}
+button.main{background:var(--gold);color:#2a2108;border-color:var(--gold);font-weight:600}
+button.full{width:100%;margin-top:8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{height:10px;border-radius:99px;background:rgb(0 0 0/.3);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f3dc9a);border-radius:99px;transition:width .5s}
+nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav div{display:flex;gap:4px;padding:6px;border-radius:999px;width:100%;max-width:420px}
+nav button{flex:1;border:0;background:none;padding:10px 4px}
+nav button.on{background:rgb(255 255 255/.22)}
+.quran{font-family:'Amiri Quran',serif;font-size:var(--fs,26px);line-height:2.3;text-align:justify;padding:20px 18px}
+.quran b{color:var(--gold);font-weight:400;font-size:.8em}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:18px}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;background:rgb(0 0 0/.25)}
+.hide{display:none!important}
+.big{font-size:42px;font-weight:600;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="setup" class="wrap hide"><div class="glass card"><h2>إعداد Firebase</h2><p>افتح الملف وبدّل <code>firebaseConfig</code> ببيانات مشروعك من Firebase Console.</p></div></div>
+
+<div id="auth" class="wrap hide">
+  <h1 style="margin:40px 0 4px">ختمة</h1>
+  <p class="mute" style="margin-bottom:20px">اقرأ مع أهلك وأصحابك، ورد يومي وختمة جماعية.</p>
+  <div class="glass card">
+    <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+    <input id="pw" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" autocomplete="current-password">
+    <button class="main full" id="login">دخول</button>
+    <button class="full" id="signup">إنشاء حساب</button>
+    <button class="full" id="google">الدخول بحساب Google</button>
+    <div class="err" id="aerr"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap hide">
+  <section id="v-rooms"></section>
+  <section id="v-room" class="hide"></section>
+  <section id="v-read" class="hide"></section>
+  <section id="v-me" class="hide"></section>
+</div>
+
+<nav id="nav" class="hide"><div class="glass">
+  <button data-t="rooms" class="on">الغرف</button>
+  <button data-t="read">المصحف</button>
+  <button data-t="me">حسابي</button>
+</div></nav>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,getDocs,setDoc,updateDoc,onSnapshot,query,where,limit,arrayUnion,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ===== بيانات مشروعك في Firebase =====
+const firebaseConfig = {
+  apiKey: "AIzaSyCVdyhGgh-lPn1DZKXOBNYfR7hCRrj6peQ",
+  authDomain: "khatma-8bd3a.firebaseapp.com",
+  projectId: "khatma-8bd3a",
+  storageBucket: "khatma-8bd3a.firebasestorage.app",
+  messagingSenderId: "208627984669",
+  appId: "1:208627984669:web:b18336978a4934f7f259f4"
+};
+// =====================================
+
+const $=s=>document.querySelector(s);
+const show=(id,on=true)=>$(id).classList.toggle('hide',!on);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const PAGES=604;
+
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey==="YOUR_API_KEY"){show('#setup');throw 0}
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let me=null,unsubs=[],page=+localStorage.getItem('lastPage')||1,fs=+localStorage.getItem('fs')||26;
+
+/* ---------- الدخول ---------- */
+const msg=e=>({'auth/invalid-credential':'البريد أو كلمة السر غلط','auth/email-already-in-use':'هذا البريد مسجّل من قبل','auth/weak-password':'كلمة السر ضعيفة','auth/invalid-email':'البريد غير صحيح'}[e.code]||'صار خطأ، جرّب مرة ثانية');
+const tryAuth=async f=>{try{await f()}catch(e){$('#aerr').textContent=msg(e)}};
+$('#login').onclick=()=>tryAuth(()=>signInWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
+$('#signup').onclick=()=>tryAuth(()=>createUserWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
+$('#google').onclick=()=>tryAuth(()=>signInWithPopup(auth,new GoogleAuthProvider()));
+onAuthStateChanged(auth,u=>{
+  me=u;show('#auth',!u);show('#app',!!u);show('#nav',!!u);
+  if(u){tab('rooms')}else{unsubs.forEach(f=>f());unsubs=[]}
+});
+
+/* ---------- التبويبات ---------- */
+const views=['rooms','room','read','me'];
+function tab(t){
+  unsubs.forEach(f=>f());unsubs=[];
+  views.forEach(v=>show('#v-'+v,v===t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(t==='room'&&b.dataset.t==='rooms')));
+  ({rooms:rooms,read:()=>reader(page),me:profile})[t]?.();
+  scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ---------- الغرف ---------- */
+async function rooms(){
+  const v=$('#v-rooms');
+  v.innerHTML=`<h1 style="margin:14px 0">غرفي</h1><div id="mine"></div>
+  <div class="glass card"><h2>غرفة جديدة</h2>
+   <input id="rn" placeholder="اسم الغرفة">
+   <select id="rt"><option value="1">عامة: أي حدا ينضم</option><option value="0">خاصة: برمز دعوة</option></select>
+   <input id="rd" type="number" min="1" max="604" value="20" placeholder="عدد الصفحات باليوم">
+   <small>20 صفحة باليوم = ختمة بـ 31 يوم تقريباً</small>
+   <button class="main full" id="mk">إنشاء الغرفة</button></div>
+  <div class="glass card"><h2>انضم برمز</h2><input id="jc" placeholder="رمز الدعوة" maxlength="6" style="text-transform:uppercase">
+   <button class="full" id="jn">انضمام</button><div class="err" id="jerr"></div></div>
+  <h2 style="margin-top:20px">غرف عامة</h2><div id="pub"></div>`;
+  const card=(r,id)=>`<div class="glass card" data-id="${id}" style="cursor:pointer"><div class="row"><b>${esc(r.name)}</b><span class="tag">${r.public?'عامة':'خاصة'}</span></div>
+   <div class="bar"><i style="width:${Math.min(100,(r.totalRead%PAGES)/PAGES*100)}%"></i></div>
+   <small>${ar(r.members.length)} عضو · ${ar(Math.floor(r.totalRead/PAGES))} ختمة · ${ar(r.dailyPages)} صفحة باليوم</small></div>`;
+  const bind=el=>el.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>openRoom(c.dataset.id));
+  const mine=await getDocs(query(collection(db,'rooms'),where('members','array-contains',me.uid)));
+  $('#mine').innerHTML=mine.empty?'<p class="mute" style="margin-bottom:14px">ما إنت بأي غرفة بعد. أنشئ وحدة أو انضم.</p>':mine.docs.map(d=>card(d.data(),d.id)).join('');bind($('#mine'));
+  const pub=await getDocs(query(collection(db,'rooms'),where('public','==',true),limit(20)));
+  $('#pub').innerHTML=pub.empty?'<p class="mute">لا يوجد غرف عامة بعد.</p>':pub.docs.map(d=>card(d.data(),d.id)).join('');bind($('#pub'));
+  $('#mk').onclick=async()=>{
+    const name=$('#rn').value.trim();if(!name)return;
+    const ref=await addDoc(collection(db,'rooms'),{name,public:$('#rt').value==='1',code:Math.random().toString(36).slice(2,8).toUpperCase(),
+      dailyPages:Math.max(1,Math.min(604,+$('#rd').value||20)),owner:me.uid,members:[me.uid],totalRead:0,createdAt:serverTimestamp()});
+    await setDoc(doc(ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    openRoom(ref.id);
+  };
+  $('#jn').onclick=async()=>{
+    const c=$('#jc').value.trim().toUpperCase();
+    const s=await getDocs(query(collection(db,'rooms'),where('code','==',c),limit(1)));
+    if(s.empty){$('#jerr').textContent='الرمز غير صحيح';return}
+    await updateDoc(s.docs[0].ref,{members:arrayUnion(me.uid)});
+    await setDoc(doc(s.docs[0].ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    openRoom(s.docs[0].id);
+  };
+}
+
+async function openRoom(id){
+  tab('room');
+  const v=$('#v-room'),rref=doc(db,'rooms',id);
+  let room=null,mem=[];
+  const paint=()=>{
+    if(!room)return;
+    const joined=room.members.includes(me.uid),mine=mem.find(m=>m.id===me.uid);
+    const doneToday=mine&&mine.lastDay===day()&&mine.todayPages>=room.dailyPages;
+    const pos=((mine?.pagesRead||0)%PAGES)+1;
+    v.innerHTML=`<button id="bk" style="margin:14px 0">← رجوع</button>
+    <div class="glass card"><div class="row"><h1>${esc(room.name)}</h1><span class="tag">${room.public?'عامة':'خاصة'}</span></div>
+     <div class="bar"><i style="width:${(room.totalRead%PAGES)/PAGES*100}%"></i></div>
+     <small>الختمة ${ar(Math.floor(room.totalRead/PAGES)+1)} · ${ar(room.totalRead%PAGES)} من ٦٠٤ صفحة</small>
+     ${room.owner===me.uid||!room.public?`<p style="margin-top:10px">رمز الدعوة: <b style="letter-spacing:3px;color:var(--gold)">${room.code}</b> <button id="cp" style="padding:4px 12px">نسخ</button></p>`:''}</div>
+    ${joined?`<div class="glass card"><h2>وردك اليوم</h2>
+     <div class="big">${ar(room.dailyPages)} <span style="font-size:16px">صفحة</span></div>
+     <small>من صفحة ${ar(pos)} · سلسلتك ${ar(mine?.streak||0)} يوم</small>
+     <button class="full" id="go">افتح الورد بالمصحف</button>
+     <button class="main full" id="done" ${doneToday?'disabled':''}>${doneToday?'تقبّل الله، خلصت وردك اليوم':'خلصت وردي'}</button></div>`
+    :`<button class="main full" id="jr">انضم للغرفة</button>`}
+    <h2 style="margin-top:18px">الأعضاء</h2>
+    ${mem.sort((a,b)=>b.pagesRead-a.pagesRead).map(m=>`<div class="glass card row"><span>${esc(m.name)}${m.lastDay===day()&&m.todayPages>=room.dailyPages?' ✓':''}</span><small>${ar(m.pagesRead)} صفحة · ${ar(m.streak||0)} يوم</small></div>`).join('')}`;
+    $('#bk').onclick=()=>tab('rooms');
+    $('#cp')&&($('#cp').onclick=()=>navigator.clipboard?.writeText(room.code));
+    $('#jr')&&($('#jr').onclick=async()=>{
+      await updateDoc(rref,{members:arrayUnion(me.uid)});
+      await setDoc(doc(rref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
+    });
+    $('#go')&&($('#go').onclick=()=>{page=pos;tab('read')});
+    $('#done')&&($('#done').onclick=()=>finish(rref,room));
+  };
+  unsubs.push(onSnapshot(rref,s=>{room=s.data();paint()}));
+  unsubs.push(onSnapshot(collection(rref,'members'),s=>{mem=s.docs.map(d=>({id:d.id,...d.data()}));paint()}));
+}
+
+async function finish(rref,room){
+  const mref=doc(rref,'members',me.uid),today=day(),yest=day(new Date(Date.now()-864e5));
+  await runTransaction(db,async t=>{
+    const [rs,ms]=await Promise.all([t.get(rref),t.get(mref)]);
+    const m=ms.exists()?ms.data():{pagesRead:0,streak:0,todayPages:0,lastDay:''};
+    const dp=rs.data().dailyPages;
+    if(m.lastDay===today&&m.todayPages>=dp)return;
+    t.set(mref,{name:me.displayName||me.email.split('@')[0],pagesRead:m.pagesRead+dp,todayPages:dp,lastDay:today,
+      streak:m.lastDay===yest?m.streak+1:(m.lastDay===today?m.streak:1)});
+    t.update(rref,{totalRead:rs.data().totalRead+dp});
+  });
+}
+
+/* ---------- المصحف ---------- */
+async function reader(n){
+  page=Math.max(1,Math.min(PAGES,n));localStorage.setItem('lastPage',page);
+  const v=$('#v-read');
+  v.innerHTML=`<div class="row" style="margin:14px 0"><button id="nx">التالية ›</button><b>صفحة ${ar(page)}</b><button id="pv">‹ السابقة</button></div>
+  <div class="glass quran" id="qt" style="--fs:${fs}px">جاري التحميل…</div>
+  <div class="row" style="margin-top:12px"><button id="fm">أ−</button><input id="pn" type="number" min="1" max="604" value="${page}" style="width:90px;text-align:center"><button id="fp">أ+</button></div>`;
+  $('#nx').onclick=()=>reader(page+1);$('#pv').onclick=()=>reader(page-1);
+  $('#pn').onchange=e=>reader(+e.target.value);
+  $('#fm').onclick=()=>{fs=Math.max(18,fs-2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
+  $('#fp').onclick=()=>{fs=Math.min(48,fs+2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
+  try{
+    const key='p'+page;let d=localStorage.getItem(key);
+    if(!d){const r=await fetch(`https://api.alquran.cloud/v1/page/${page}/quran-uthmani`);d=JSON.stringify((await r.json()).data.ayahs.map(a=>[a.text,a.numberInSurah,a.surah.name,a.numberInSurah===1]));localStorage.setItem(key,d)}
+    $('#qt').innerHTML=JSON.parse(d).map(([t,n,s,first])=>(first?`<div style="text-align:center;color:var(--gold)">${esc(s)}</div>`:'')+`${esc(t)} <b>﴿${ar(n)}﴾</b> `).join('');
+  }catch{$('#qt').textContent='تعذّر تحميل الصفحة. تأكد من الاتصال وجرّب مرة ثانية.'}
+  if(me)setDoc(doc(db,'users',me.uid),{lastPage:page},{merge:true}).catch(()=>{});
+}
+
+/* ---------- حسابي ---------- */
+function profile(){
+  $('#v-me').innerHTML=`<h1 style="margin:14px 0">حسابي</h1><div class="glass card"><p>${esc(me.email)}</p><p class="mute">آخر صفحة قرأتها: ${ar(page)}</p>
+  <button class="full" id="out">تسجيل الخروج</button></div>`;
+  $('#out').onclick=()=>signOut(auth);
+}
+</script>
+</body>
+</html>
