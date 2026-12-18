@@ -3,109 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b3a30">
+<meta name="theme-color" content="#0c1a16">
 <title>ختمة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
-:root{--g1:#0b3a30;--g2:#14594a;--gold:#d4af5f;--gold2:#f3dc9a;--ink:#f6f1e3;--mute:#b9cdc2;--bad:#ff9b8a;--ok:#8fe3b0}
+:root{--bg:#f5f3ea;--sf:#fff;--ink:#14231e;--mute:#5d6f68;--ln:#dcd8c8;--acc:#0f6b57;--on:#fff;--gold:#b0852a;--bad:#c0392b}
+[data-th=dark]{--bg:#0c1a16;--sf:#13261f;--ink:#eef2ea;--mute:#9db1a8;--ln:#24413a;--acc:#d4af5f;--on:#2a2108;--gold:#d4af5f;--bad:#ff9b8a}
+[data-th=sepia]{--bg:#efe4c8;--sf:#f8f0da;--ink:#3b2f1e;--mute:#7a6a50;--ln:#d6c6a0;--acc:#7a4e1d;--on:#fff;--gold:#8a5a1a;--bad:#a83a2a}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%}
-body{font-family:'Readex Pro',system-ui,sans-serif;color:var(--ink);
- background:radial-gradient(900px 500px at 85% -10%,#d4af5f40,transparent 60%),radial-gradient(700px 400px at -10% 110%,#14594a88,transparent 60%),linear-gradient(160deg,var(--g1),var(--g2) 55%,#0a2b24) fixed;
- padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom))}
-.wrap{max-width:560px;margin:0 auto;padding:18px}
-h1{font-size:26px;font-weight:700}h2{font-size:18px;font-weight:600;margin-bottom:10px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;
+ padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:24px;font-weight:700}h2{font-size:17px;font-weight:700;margin-bottom:8px}
 small,.mute{color:var(--mute);font-size:13px}
-code{background:rgb(0 0 0/.35);padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block}
-.glass{background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.32);
- box-shadow:inset 0 1.5px 1px rgb(255 255 255/.10),inset 0 -1px 1px rgb(255 255 255/.22),inset 0 0 20px rgb(255 255 255/.14),0 18px 40px rgb(0 0 0/.32);
- -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);border-radius:22px}
-.card{padding:16px;margin-bottom:14px;animation:fadeUp .35s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.card[data-a]{cursor:pointer}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:rgb(0 0 0/.22);border-radius:16px;padding:12px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--gold)}
-input,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:14px;border:1px solid rgb(255 255 255/.3);background:rgb(0 0 0/.22);color:var(--ink);font:inherit;transition:border-color .2s}
-input:focus,select:focus{border-color:var(--gold)}
-button{font:inherit;cursor:pointer;border:1px solid rgb(255 255 255/.38);color:var(--ink);background:rgb(255 255 255/.14);padding:11px 18px;border-radius:999px;transition:transform .15s,opacity .2s}
+input,select{width:100%;padding:11px 12px;margin:5px 0;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);color:var(--ink);background:var(--sf);padding:10px 16px;border-radius:10px;touch-action:manipulation}
 button:active{transform:scale(.97)}
-button.main{background:linear-gradient(135deg,var(--gold),#c19a45);color:#2a2108;border-color:transparent;font-weight:700;box-shadow:0 6px 18px #d4af5f44}
+button.main{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
 button.full{width:100%;margin-top:8px}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.ghost{background:none;border-color:rgb(255 255 255/.2)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.bar{height:10px;border-radius:99px;background:rgb(0 0 0/.3);overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .6s ease}
-.bar.sm{height:6px;margin:4px 0}
-nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
-nav div{display:flex;gap:4px;padding:6px;border-radius:999px;width:100%;max-width:420px}
-nav button{flex:1;border:0;background:none;padding:10px 4px;font-weight:500}
-nav button.on{background:rgb(255 255 255/.22);font-weight:700}
-.quran{font-family:'Amiri Quran',serif;font-size:var(--fs,26px);line-height:2.35;text-align:justify;padding:22px 20px;user-select:text}
-.quran span.ayah{cursor:pointer;border-radius:8px;transition:background .2s}
-.quran span.ayah:hover{background:rgb(212 175 95/.12)}
+button:disabled{opacity:.55;cursor:default}
+button.ic{width:44px;height:44px;padding:0;font-size:22px;border-radius:50%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{height:8px;border-radius:9px;background:var(--ln);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+nav{position:fixed;inset:auto 0 0 0;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:12px;color:var(--mute);border-radius:10px}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--acc);font-weight:700}
+.quran{font-family:'Amiri Quran',serif;font-size:var(--fs,26px);line-height:2.3;text-align:justify;padding:18px 16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;min-height:60vh}
 .quran b{color:var(--gold);font-weight:400;font-size:.8em}
-.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:18px}
-.ok{color:var(--ok)}
-.tag{font-size:12px;padding:2px 10px;border-radius:99px;background:rgb(0 0 0/.28);white-space:nowrap}
+.ay{cursor:pointer;border-radius:6px}.ay.on{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.sn{text-align:center;color:var(--gold);border-block:1px solid var(--ln);margin:6px 0;font-size:.9em}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+.tag{font-size:12px;padding:1px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--ln);color:var(--mute)}
 .hide{display:none!important}
-.big{font-size:42px;font-weight:700;color:var(--gold);line-height:1.2}
-.skel{position:relative;overflow:hidden;background:rgb(255 255 255/.07);border-radius:14px;min-height:16px}
-.skel::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgb(255 255 255/.13),transparent);animation:sh 1.3s infinite}
-@keyframes sh{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.toasts{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
-.toast{padding:11px 18px;border-radius:14px;text-align:center;font-size:14px;animation:fadeUp .25s ease both;
- background:rgb(10 40 33/.85);border:1px solid #d4af5f66;backdrop-filter:blur(8px);box-shadow:0 10px 24px rgb(0 0 0/.4)}
-.medal{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.28);font-size:15px;flex-shrink:0}
-.mrow{display:flex;align-items:center;gap:10px}
-.mrow .grow{flex:1;min-width:0}
-.center{text-align:center}
-#cf{position:fixed;inset:0;pointer-events:none;z-index:98;overflow:hidden}
-#cf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
-.fadein{animation:fadeUp .3s ease both}
-.pulse{animation:pl 1.6s ease-in-out infinite}
-@keyframes pl{50%{opacity:.55}}
+.big{font-size:40px;font-weight:700;color:var(--gold);line-height:1.2}
+.chip{display:inline-block;margin:3px;padding:6px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--ln);cursor:pointer}
+.sk{height:68px;border-radius:14px;margin-bottom:12px;background:linear-gradient(90deg,var(--ln),var(--sf),var(--ln));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.sheet{position:fixed;inset:0;background:#0007;z-index:9;display:flex;align-items:flex-end}
+.sbody{background:var(--sf);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto}
+.taf{font-family:'Amiri Quran',serif;font-size:20px;line-height:2;margin:8px 0}
+#toast{position:fixed;inset:auto 0 90px;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+.tsb{width:190px;height:190px;border-radius:50%;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:54px;font-weight:700;background:var(--acc);color:var(--on);border:0;user-select:none}
+.tsb small{color:inherit;opacity:.8}
+.medal{width:26px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="toasts" id="toasts"></div>
-<div id="cf"></div>
-
-<div id="setup" class="wrap hide"><div class="glass card"><h2>إعداد Firebase</h2><p>افتح الملف وبدّل <code>firebaseConfig</code> ببيانات مشروعك من Firebase Console.</p></div></div>
+<div id="setup" class="wrap hide"><div class="card"><h2>إعداد Firebase</h2><p>بدّل <code>firebaseConfig</code> ببيانات مشروعك.</p></div></div>
 
 <div id="auth" class="wrap hide">
-  <h1 style="margin:44px 0 4px;font-size:34px">ختمة 📖</h1>
-  <p class="mute" style="margin-bottom:22px">اقرأ مع أهلك وأصحابك، ورد يومي وختمة جماعية.</p>
-  <div class="glass card">
-    <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email" inputmode="email">
+  <h1 style="margin:44px 0 4px;font-size:32px">ختمة</h1>
+  <p class="mute" style="margin-bottom:20px">اقرأ مع أهلك وأصحابك، ورد يومي وختمة جماعية.</p>
+  <div class="card">
+    <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
     <input id="pw" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" autocomplete="current-password">
-    <button class="main full" id="login">دخول</button>
-    <button class="full" id="signup">إنشاء حساب</button>
-    <button class="full" id="google">الدخول بحساب Google</button>
+    <button class="main full" data-a="login">دخول</button>
+    <button class="full" data-a="signup">إنشاء حساب</button>
+    <button class="full" data-a="google">الدخول بحساب Google</button>
+    <button class="full" data-a="reset" style="border:0;background:none;color:var(--mute)">نسيت كلمة السر؟</button>
     <div class="err" id="aerr"></div>
   </div>
 </div>
 
 <div id="app" class="wrap hide">
-  <section id="v-rooms"></section>
-  <section id="v-room" class="hide"></section>
-  <section id="v-read" class="hide"></section>
+  <section id="v-rooms"></section><section id="v-room" class="hide"></section>
+  <section id="v-read" class="hide"></section><section id="v-dhikr" class="hide"></section>
   <section id="v-me" class="hide"></section>
 </div>
 
-<nav id="nav" class="hide"><div class="glass">
-  <button data-t="rooms" class="on">الغرف</button>
-  <button data-t="read">المصحف</button>
-  <button data-t="me">حسابي</button>
-</div></nav>
+<nav id="nav" class="hide">
+  <button data-t="rooms" class="on"><b>◫</b>الغرف</button>
+  <button data-t="read"><b>▤</b>المصحف</button>
+  <button data-t="dhikr"><b>◎</b>تسبيح</button>
+  <button data-t="me"><b>◔</b>حسابي</button>
+</nav>
+<div id="sh" class="sheet hide" data-a="closesh"><div class="sbody" id="sb"></div></div>
+<div id="toast"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,addDoc,getDocs,getDoc,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,limit,arrayUnion,arrayRemove,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,sendPasswordResetEmail,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,limit,arrayUnion,arrayRemove,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // ===== بيانات مشروعك في Firebase =====
 const firebaseConfig = {
@@ -119,260 +106,289 @@ const firebaseConfig = {
 // =====================================
 
 const $=s=>document.querySelector(s);
-const show=(id,on=true)=>$(id).classList.toggle('hide',!on);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ar=n=>String(Math.floor(n)).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const show=(s,on=true)=>$(s).classList.toggle('hide',!on);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const PAGES=604;
-const SURAHS=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
-
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .4s';setTimeout(()=>t.remove(),400)},2600)}
-function confetti(){const c=$('#cf'),colors=['#d4af5f','#f3dc9a','#8fe3b0','#f6f1e3','#7fd1c0'];for(let i=0;i<46;i++){const s=document.createElement('i');s.style.right=Math.random()*100+'vw';s.style.background=colors[i%5];s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=(Math.random()*.5)+'s';s.style.transform=`rotate(${Math.random()*360}deg)`;c.appendChild(s);setTimeout(()=>s.remove(),4000)}}
-const greeting=()=>{const h=new Date().getHours();return h<12?'صباح الخير':h<18?'مساء النور':'مساء الخير'};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
+const JP=(s,d)=>{try{return JSON.parse(s)??d}catch{return d}};
+const PAGES=604,wrap=n=>((n-1)%PAGES+PAGES)%PAGES+1;
+const JUZ=[1,22,42,62,82,102,122,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+const API='https://api.alquran.cloud/v1/';
+const toast=(t)=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 
 if(!firebaseConfig.apiKey||firebaseConfig.apiKey==="YOUR_API_KEY"){show('#setup');throw 0}
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let me=null,unsubs=[],page=+localStorage.getItem('lastPage')||1,fs=+localStorage.getItem('fs')||26,ayahs=[];
+const S={page:+LS('lastPage')||1,fs:+LS('fs')||26,bm:JP(LS('bm'),[]),wird:null};
+let me=null,unsubs=[];
+const nm=()=>me.displayName||me.email.split('@')[0];
+
+/* ---------- المظهر ---------- */
+const THEMES=['dark','light','sepia'],THN={dark:'ليلي',light:'نهاري',sepia:'ورقي'};
+const theme=t=>{document.documentElement.dataset.th=t;LS('th',t)};
+theme(LS('th')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+
+/* ---------- حفظ بيانات المستخدم (مؤجّل لتقليل الكتابة) ---------- */
+let svT;const saveUser=()=>{clearTimeout(svT);svT=setTimeout(()=>me&&setDoc(doc(db,'users',me.uid),{lastPage:S.page,bm:S.bm},{merge:true}).catch(()=>{}),1500)};
 
 /* ---------- الدخول ---------- */
-const msg=e=>({'auth/invalid-credential':'البريد أو كلمة السر غلط','auth/email-already-in-use':'هذا البريد مسجّل من قبل','auth/weak-password':'كلمة السر ضعيفة (6 أحرف على الأقل)','auth/invalid-email':'البريد غير صحيح','auth/popup-closed-by-user':'أُغلقت نافذة الدخول، جرّب مرة ثانية','auth/network-request-failed':'ما فيه اتصال بالإنترنت'}[e.code]||'صار خطأ، جرّب مرة ثانية');
-const tryAuth=async f=>{try{await f()}catch(e){$('#aerr').textContent=msg(e)}};
-$('#login').onclick=()=>tryAuth(()=>signInWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
-$('#signup').onclick=()=>tryAuth(()=>createUserWithEmailAndPassword(auth,$('#em').value,$('#pw').value));
-$('#google').onclick=()=>tryAuth(()=>signInWithPopup(auth,new GoogleAuthProvider()));
-$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#login').click()});
-onAuthStateChanged(auth,async u=>{
+const msg=e=>({'auth/invalid-credential':'البريد أو كلمة السر غلط','auth/email-already-in-use':'هذا البريد مسجّل من قبل','auth/weak-password':'كلمة السر ضعيفة','auth/invalid-email':'البريد غير صحيح','auth/popup-closed-by-user':'تم إغلاق نافذة الدخول','auth/network-request-failed':'لا يوجد اتصال بالإنترنت'}[e.code]||'صار خطأ، جرّب مرة ثانية');
+const tryAuth=async f=>{$('#aerr').textContent='';try{await f()}catch(e){$('#aerr').textContent=msg(e)}};
+onAuthStateChanged(auth,u=>{
   me=u;show('#auth',!u);show('#app',!!u);show('#nav',!!u);
   if(u){
-    const join=new URLSearchParams(location.search).get('join');
-    if(join){history.replaceState(null,'',location.pathname);await joinByCode(join.toUpperCase())}
-    else tab('rooms');
+    tab('rooms');
+    getDoc(doc(db,'users',u.uid)).then(s=>{const d=s.data();if(!d)return;
+      if(d.bm)S.bm=[...new Set([...S.bm,...d.bm])];
+      if(d.lastPage&&!LS('lastPage'))S.page=d.lastPage;LS('bm',JSON.stringify(S.bm))}).catch(()=>{});
   }else{unsubs.forEach(f=>f());unsubs=[]}
 });
 
 /* ---------- التبويبات ---------- */
-const views=['rooms','room','read','me'];
+const views=['rooms','room','read','dhikr','me'];
 function tab(t){
-  unsubs.forEach(f=>f());unsubs=[];
+  unsubs.forEach(f=>f());unsubs=[];stop();
   views.forEach(v=>show('#v-'+v,v===t));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(t==='room'&&b.dataset.t==='rooms')));
-  ({rooms:rooms,read:()=>reader(page),me:profile})[t]?.();
+  ({rooms,read:()=>reader(S.page),dhikr,me:profile})[t]?.();
   scrollTo(0,0);
 }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 
 /* ---------- الغرف ---------- */
-async function rooms(){
-  const v=$('#v-rooms');
-  v.innerHTML=`<p class="mute" style="margin:14px 0 2px">${greeting()} 👋</p><h1 style="margin-bottom:12px">غرفي</h1>
-  <div id="mine">${'<div class="glass card skel" style="height:74px"></div>'.repeat(2)}</div>
-  <div class="glass card"><h2>غرفة جديدة</h2>
-   <input id="rn" placeholder="اسم الغرفة" maxlength="30">
-   <select id="rt"><option value="1">عامة: أي حدا ينضم</option><option value="0">خاصة: برمز دعوة</option></select>
-   <input id="rd" type="number" min="1" max="604" value="20" placeholder="عدد الصفحات باليوم">
-   <small>٢٠ صفحة باليوم ≈ ختمة بـ ٣١ يوم</small>
-   <button class="main full" id="mk">إنشاء الغرفة</button></div>
-  <div class="glass card"><h2>انضم برمز</h2><input id="jc" placeholder="رمز الدعوة" maxlength="6" style="text-transform:uppercase" autocomplete="off">
-   <button class="full" id="jn">انضمام</button>
-   <small style="display:block;margin-top:6px">أو انضم عبر رابط الدعوة مباشرة: <code dir="ltr" style="font-size:11px">...?join=رمز</code></small>
-   <div class="err" id="jerr"></div></div>
-  <div class="row" style="margin-top:20px"><h2>غرف عامة</h2><input id="srch" placeholder="🔍 ابحث…" style="width:150px;margin:0;padding:8px 12px"></div>
-  <div id="pub" style="margin-top:8px">${'<div class="glass card skel" style="height:74px"></div>'.repeat(3)}</div>`;
-  let pubData=[];
-  const card=(r,id)=>{const pct=Math.min(100,Math.round((r.totalRead%PAGES)/PAGES*100));return `<div class="glass card" data-id="${id}" style="cursor:pointer">
-   <div class="row"><b style="font-size:17px">${esc(r.name)}</b><span class="tag">${r.public?'عامة':'خاصة'}</span></div>
-   <div class="bar"><i style="width:${pct}%"></i></div>
-   <div class="row"><small>${ar(r.members.length)} عضو · ${ar(Math.floor(r.totalRead/PAGES))} ختمة · ورد ${ar(r.dailyPages)} صفحة</small><small>${ar(pct)}٪</small></div></div>`};
-  const bind=el=>el.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>openRoom(c.dataset.id));
-  const paintPub=()=>{const q=($('#srch')?.value||'').trim();const list=pubData.filter(d=>!q||d.data().name.includes(q));
-    $('#pub').innerHTML=list.length?list.map(d=>card(d.data(),d.id)).join(''):'<p class="mute">لا يوجد غرف عامة بهذا الاسم.</p>';bind($('#pub'))};
-  const mine=await getDocs(query(collection(db,'rooms'),where('members','array-contains',me.uid)));
-  $('#mine').innerHTML=mine.empty?'<p class="mute" style="margin-bottom:14px">ما إنت بأي غرفة بعد. أنشئ وحدة أو انضم.</p>':mine.docs.map(d=>card(d.data(),d.id)).join('');bind($('#mine'));
-  pubData=(await getDocs(query(collection(db,'rooms'),where('public','==',true),limit(30)))).docs;
-  paintPub();
-  $('#srch').oninput=paintPub;
-  $('#mk').onclick=async()=>{
-    const name=$('#rn').value.trim();
-    if(name.length<2){toast('اكتب اسم للغرفة');return}
-    const btn=$('#mk');btn.disabled=true;btn.textContent='جاري الإنشاء…';
-    try{
-      const ref=await addDoc(collection(db,'rooms'),{name,public:$('#rt').value==='1',code:Math.random().toString(36).slice(2,8).toUpperCase(),
-        dailyPages:Math.max(1,Math.min(604,+$('#rd').value||20)),owner:me.uid,members:[me.uid],totalRead:0,createdAt:serverTimestamp()});
-      await setDoc(doc(ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
-      toast('تم إنشاء الغرفة ✓');openRoom(ref.id);
-    }finally{btn.disabled=false;btn.textContent='إنشاء الغرفة'}
-  };
-  $('#jn').onclick=()=>joinByCode($('#jc').value.trim().toUpperCase());
+const mkMember=()=>({name:nm(),pagesRead:0,todayPages:0,lastDay:'',streak:0});
+async function joinRoom(rref){
+  await updateDoc(rref,{members:arrayUnion(me.uid)});
+  const mref=doc(rref,'members',me.uid);
+  if(!(await getDoc(mref)).exists())await setDoc(mref,mkMember());
 }
+const roomCard=(r,id)=>`<div class="card" data-a="open" data-id="${id}"><div class="row"><b>${esc(r.name)}</b><span class="tag">${r.public?'عامة':'خاصة'}</span></div>
+  <div class="bar"><i style="width:${(r.totalRead%PAGES)/PAGES*100}%"></i></div>
+  <small>${ar(r.members.length)} عضو · ${ar(Math.floor(r.totalRead/PAGES))} ختمة · ${ar(r.dailyPages)} صفحة باليوم</small></div>`;
 
-async function joinByCode(code){
-  if(!code||code.length<4)return void($('#jerr')&&($('#jerr').textContent='اكتب الرمز أولاً'));
-  const s=await getDocs(query(collection(db,'rooms'),where('code','==',code),limit(1)));
-  if(s.empty){if($('#jerr'))$('#jerr').textContent='الرمز غير صحيح';else toast('الرمز غير صحيح');return}
-  const r=s.docs[0];
-  if(r.data().members.includes(me.uid)){openRoom(r.id);return}
-  await updateDoc(r.ref,{members:arrayUnion(me.uid)});
-  await setDoc(doc(r.ref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
-  toast('انضممت للغرفة ✓');openRoom(r.id);
+async function rooms(){
+  const hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full'}).format(new Date());
+  $('#v-rooms').innerHTML=`<div style="margin:12px 0 16px"><h1>غرفي</h1><small>${hij}</small></div>
+  <div id="mine"><div class="sk"></div><div class="sk"></div></div>
+  <div class="card"><h2>غرفة جديدة</h2>
+   <input id="rn" placeholder="اسم الغرفة" maxlength="40">
+   <select id="rt"><option value="1">عامة: أي حدا ينضم</option><option value="0">خاصة: برمز دعوة</option></select>
+   <input id="rd" type="number" min="1" max="604" value="20" inputmode="numeric">
+   <small id="rh">٢٠ صفحة باليوم = ختمة بـ ٣١ يوم تقريباً</small>
+   <button class="main full" data-a="mk">إنشاء الغرفة</button></div>
+  <div class="card"><h2>انضم برمز</h2><input id="jc" placeholder="رمز الدعوة" maxlength="6" style="text-transform:uppercase;letter-spacing:3px">
+   <button class="full" data-a="jn">انضمام</button><div class="err" id="jerr"></div></div>
+  <h2 style="margin-top:18px">غرف عامة</h2><div id="pub"><div class="sk"></div></div>`;
+  $('#rd').oninput=e=>{const d=Math.max(1,+e.target.value||1);$('#rh').textContent=`${ar(d)} صفحة باليوم = ختمة بـ ${ar(Math.ceil(PAGES/d))} يوم تقريباً`};
+  const [mine,pub]=await Promise.all([
+    getDocs(query(collection(db,'rooms'),where('members','array-contains',me.uid))),
+    getDocs(query(collection(db,'rooms'),where('public','==',true),limit(20)))]);
+  if(!$('#mine'))return;
+  $('#mine').innerHTML=mine.empty?'<p class="mute" style="margin-bottom:14px">ما إنت بأي غرفة بعد. أنشئ وحدة أو انضم.</p>':mine.docs.map(d=>roomCard(d.data(),d.id)).join('');
+  const rest=pub.docs.filter(d=>!d.data().members.includes(me.uid));
+  $('#pub').innerHTML=rest.length?rest.map(d=>roomCard(d.data(),d.id)).join(''):'<p class="mute">لا يوجد غرف عامة جديدة.</p>';
 }
 
 async function openRoom(id){
   tab('room');
   const v=$('#v-room'),rref=doc(db,'rooms',id);
   let room=null,mem=[];
+  v.innerHTML='<div class="sk" style="margin-top:14px"></div><div class="sk"></div>';
   const paint=()=>{
     if(!room)return;
-    const joined=room.members.includes(me.uid),mine=mem.find(m=>m.id===me.uid);
-    const doneToday=mine&&mine.lastDay===day()&&mine.todayPages>=room.dailyPages;
-    const pos=((mine?.pagesRead||0)%PAGES)+1;
-    const pct=Math.round((room.totalRead%PAGES)/PAGES*100);
-    const est=Math.max(1,Math.ceil((PAGES-(room.totalRead%PAGES))/(room.dailyPages*Math.max(1,mem.length))));
+    const dp=room.dailyPages,joined=room.members.includes(me.uid),mine=mem.find(m=>m.id===me.uid);
+    const doneToday=!!mine&&mine.lastDay===day()&&mine.todayPages>=dp;
+    const pos=wrap((mine?.pagesRead||0)+1),start=doneToday?wrap(pos-dp):pos,end=wrap(start+dp-1);
+    S.wird={id,rref,room,start,end,done:doneToday};
+    const doneCnt=mem.filter(m=>m.lastDay===day()&&m.todayPages>=dp).length;
     const sorted=[...mem].sort((a,b)=>b.pagesRead-a.pagesRead);
-    const rank=sorted.findIndex(m=>m.id===me.uid);
-    const medals=['🥇','🥈','🥉'];
-    v.innerHTML=`<button id="bk" style="margin:14px 0">← رجوع</button>
-    <div class="glass card"><div class="row"><h1 style="font-size:23px">${esc(room.name)}</h1><span class="tag">${room.public?'عامة':'خاصة'}</span></div>
-     <div class="bar" style="height:12px"><i style="width:${pct}%"></i></div>
-     <div class="row"><small>الختمة ${ar(Math.floor(room.totalRead/PAGES)+1)} · ${ar(room.totalRead%PAGES)} من ٦٠٤</small><b style="color:var(--gold)">${ar(pct)}٪</b></div>
-     <small>🗓 خلال ${ar(est)} يوم تقريباً ينخلص هالختمة</small>
-     <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">
-      ${room.owner===me.uid||!room.public?`<span class="tag" style="font-size:14px;letter-spacing:2px">🔑 ${room.code}</span><button id="cp" style="padding:4px 14px">نسخ الرمز</button><button id="sh" style="padding:4px 14px">مشاركة رابط</button>`:''}
-      ${room.owner===me.uid?'<button id="del" style="padding:4px 14px">🗑 حذف الغرفة</button>':(joined?'<button id="lv" style="padding:4px 14px">مغادرة</button>':'')}
-     </div></div>
-    ${joined?`<div class="glass card"><h2>وردك اليوم ${doneToday?'✅':''}</h2>
-     <div class="big">${ar(room.dailyPages)} <span style="font-size:16px;color:var(--mute)">صفحة</span></div>
-     <small>من صفحة ${ar(pos)} · 🔥 سلسلتك ${ar(mine?.streak||0)} يوم${rank>=0&&rank<3?' · '+medals[rank]+' مرتبتك '+ar(rank+1):''}</small>
-     <button class="full" id="go">افتح الورد بالمصحف</button>
-     <button class="main full" id="done" ${doneToday?'disabled':''}>${doneToday?'تقبّل الله، خلصت وردك اليوم 🎉':'خلصت وردي'}</button></div>`
-    :`<button class="main full" id="jr">انضم للغرفة</button>`}
-    <h2 style="margin-top:18px">الأعضاء (${ar(mem.length)})</h2>
-    ${sorted.map((m,i)=>{const mdone=m.lastDay===day()&&m.todayPages>=room.dailyPages;return `<div class="glass card" style="padding:12px 14px">
-     <div class="mrow"><span class="medal">${medals[i]||ar(i+1)}</span>
-      <div class="grow"><b style="font-size:15px">${esc(m.name)}</b> ${mdone?'<span class="tag" style="color:var(--ok)">✓ خلص ورده</span>':''}
-      <div class="bar sm"><i style="width:${Math.min(100,(m.pagesRead%PAGES||m.pagesRead)/PAGES*100)}%"></i></div></div>
-      <small style="white-space:nowrap">${ar(m.pagesRead)} ص<br>🔥 ${ar(m.streak||0)}</small></div></div>`}).join('')||'<p class="mute">لا يوجد أعضاء بعد.</p>'}`;
-    $('#bk').onclick=()=>tab('rooms');
-    const copy=t=>{navigator.clipboard?.writeText(t).then(()=>toast('انحفظ بالحافظة 📋')).catch(()=>toast(t))};
-    $('#cp')&&($('#cp').onclick=()=>copy(room.code));
-    $('#sh')&&($('#sh').onclick=()=>{const url=location.origin+location.pathname+'?join='+room.code;
-      if(navigator.share)navigator.share({title:'ختمة — '+room.name,url}).catch(()=>{});else copy(url)});
-    $('#lv')&&($('#lv').onclick=async()=>{if(!confirm('بتترك الغرفة، متأكد؟'))return;
-      await updateDoc(rref,{members:arrayRemove(me.uid)});toast('غادرت الغرفة');tab('rooms')});
-    $('#del')&&($('#del').onclick=async()=>{if(!confirm('بحذف الغرفة نهائياً لكل الأعضاء، متأكد؟'))return;
-      const ms=await getDocs(collection(rref,'members'));await Promise.all(ms.docs.map(d=>deleteDoc(d.ref)));
-      await deleteDoc(rref);toast('انحذفت الغرفة');tab('rooms')});
-    $('#jr')&&($('#jr').onclick=async()=>{
-      await updateDoc(rref,{members:arrayUnion(me.uid)});
-      await setDoc(doc(rref,'members',me.uid),{name:me.displayName||me.email.split('@')[0],pagesRead:0,todayPages:0,lastDay:'',streak:0},{merge:true});
-      toast('انضممت للغرفة ✓');
-    });
-    $('#go')&&($('#go').onclick=()=>{page=pos;tab('read')});
-    $('#done')&&($('#done').onclick=async()=>{await finish(rref,room);confetti();toast('ما شاء الله، تقبّل الله منك 🤲')});
+    v.innerHTML=`<button data-a="bk" style="margin:12px 0">← رجوع</button>
+    <div class="card"><div class="row"><h1>${esc(room.name)}</h1><span class="tag">${room.public?'عامة':'خاصة'}</span></div>
+     <div class="bar"><i style="width:${(room.totalRead%PAGES)/PAGES*100}%"></i></div>
+     <small>الختمة ${ar(Math.floor(room.totalRead/PAGES)+1)} · ${ar(room.totalRead%PAGES)} من ٦٠٤ صفحة</small>
+     <p style="margin-top:10px">رمز الدعوة: <b style="letter-spacing:3px;color:var(--gold)">${esc(room.code)}</b>
+      <button data-a="cp" style="padding:4px 12px">نسخ</button> <button data-a="share" style="padding:4px 12px">مشاركة</button></p></div>
+    ${joined?`<div class="card"><h2>وردك اليوم</h2>
+     <div class="big">${ar(dp)} <span style="font-size:16px">صفحة</span></div>
+     <small>من صفحة ${ar(start)} إلى ${ar(end)} · سلسلتك ${ar(mine?.streak||0)} يوم 🔥</small><br>
+     <small>${ar(doneCnt)} من ${ar(mem.length)} أنهوا ورد اليوم</small>
+     <button class="full" data-a="go">افتح الورد بالمصحف</button>
+     <button class="main full" data-a="done" ${doneToday?'disabled':''}>${doneToday?'تقبّل الله، خلصت وردك اليوم':'خلصت وردي'}</button>
+     ${room.owner!==me.uid?'<button class="full" data-a="leave" style="border:0;background:none;color:var(--mute)">مغادرة الغرفة</button>':''}</div>`
+    :`<button class="main full" data-a="jr">انضم للغرفة</button>`}
+    <h2 style="margin-top:18px">الأعضاء</h2>
+    ${sorted.map((m,i)=>`<div class="card row"><span><span class="medal">${['🥇','🥈','🥉'][i]||''}</span> ${esc(m.name)}${m.lastDay===day()&&m.todayPages>=dp?' ✓':''}</span><small>${ar(m.pagesRead)} صفحة · ${ar(m.streak||0)} يوم</small></div>`).join('')}`;
   };
-  unsubs.push(onSnapshot(rref,s=>{room=s.exists()?s.data():null;if(!room){toast('هالغرفة انحذفت');tab('rooms');return}paint()}));
+  A.bk=()=>tab('rooms');
+  A.cp=()=>navigator.clipboard?.writeText(room.code).then(()=>toast('تم نسخ الرمز'));
+  A.share=()=>{const t=`انضم لغرفة «${room.name}» في ختمة. رمز الدعوة: ${room.code}`;navigator.share?navigator.share({text:t}).catch(()=>{}):navigator.clipboard?.writeText(t).then(()=>toast('تم نسخ الدعوة'))};
+  A.jr=()=>joinRoom(rref).catch(()=>toast('تعذّر الانضمام'));
+  A.go=()=>{S.page=S.wird.start;tab('read')};
+  A.done=()=>finish(rref).then(()=>toast('تقبّل الله منك 🤍')).catch(()=>toast('تعذّر الحفظ'));
+  A.leave=async()=>{if(!confirm('تغادر الغرفة؟'))return;try{await updateDoc(rref,{members:arrayRemove(me.uid)});await deleteDoc(doc(rref,'members',me.uid)).catch(()=>{})}catch{toast('تعذّرت المغادرة')}tab('rooms')};
+  unsubs.push(onSnapshot(rref,s=>{if(!s.exists()){toast('الغرفة غير موجودة');return tab('rooms')}room=s.data();paint()}));
   unsubs.push(onSnapshot(collection(rref,'members'),s=>{mem=s.docs.map(d=>({id:d.id,...d.data()}));paint()}));
 }
 
-async function finish(rref,room){
+async function finish(rref){
   const mref=doc(rref,'members',me.uid),today=day(),yest=day(new Date(Date.now()-864e5));
   await runTransaction(db,async t=>{
     const [rs,ms]=await Promise.all([t.get(rref),t.get(mref)]);
-    if(!rs.exists())return;
-    const m=ms.exists()?ms.data():{pagesRead:0,streak:0,todayPages:0,lastDay:''};
-    const dp=rs.data().dailyPages;
+    const m=ms.exists()?ms.data():mkMember(),dp=rs.data().dailyPages;
     if(m.lastDay===today&&m.todayPages>=dp)return;
-    t.set(mref,{name:me.displayName||me.email.split('@')[0],pagesRead:m.pagesRead+dp,todayPages:dp,lastDay:today,
-      streak:m.lastDay===yest?m.streak+1:(m.lastDay===today?m.streak:1)});
+    t.set(mref,{name:nm(),pagesRead:m.pagesRead+dp,todayPages:dp,lastDay:today,streak:m.lastDay===yest?m.streak+1:1});
     t.update(rref,{totalRead:rs.data().totalRead+dp});
   });
 }
 
 /* ---------- المصحف ---------- */
-async function reader(n){
-  page=Math.max(1,Math.min(PAGES,n));localStorage.setItem('lastPage',page);
-  const v=$('#v-read');
-  const marks=JSON.parse(localStorage.getItem('bookmarks')||'[]');
-  const marked=marks.includes(page);
-  v.innerHTML=`<div class="row" style="margin:14px 0 8px"><button id="nx">التالية ›</button>
-   <div class="center"><b>صفحة ${ar(page)}</b><br><small id="juz" class="pulse">…</small></div>
-   <button id="pv">‹ السابقة</button></div>
-  <div class="glass quran" id="qt" style="--fs:${fs}px"><div class="skel" style="height:26px;margin:12px 0"></div><div class="skel" style="height:26px;margin:12px 0;width:80%"></div><div class="skel" style="height:26px;margin:12px 0;width:90%"></div><div class="skel" style="height:26px;margin:12px 0;width:60%"></div></div>
-  <div class="grid2" style="margin-top:12px">
-   <select id="sj">${Array.from({length:30},(_,i)=>`<option value="${i+1}" ${page>=juzStart(i+1)&&page<juzStart(i+2)?'selected':''}>الجزء ${ar(i+1)}</option>`).join('')}</select>
-   <select id="ss"><option value="">السورة…</option>${SURAHS.map((s,i)=>`<option value="${i+1}">${ar(i+1)}. ${s}</option>`).join('')}</select>
-  </div>
-  <div class="row" style="margin-top:10px;gap:8px">
-   <button id="fm" style="flex:1">أ−</button>
-   <input id="pn" type="number" min="1" max="604" value="${page}" style="width:86px;text-align:center;margin:0">
-   <button id="fp" style="flex:1">أ+</button>
-   <button id="bm" style="flex:1">${marked?'⭐':'☆'}</button>
-  </div>
-  <small class="center" style="display:block;margin-top:8px">اضغط على أي آية لنسخها</small>`;
-  $('#nx').onclick=()=>reader(page+1);$('#pv').onclick=()=>reader(page-1);
-  $('#pn').onchange=e=>reader(+e.target.value);
-  $('#sj').onchange=e=>jumpJuz(+e.target.value);
-  $('#ss').onchange=e=>jumpSurah(+e.target.value);
-  $('#fm').onclick=()=>{fs=Math.max(18,fs-2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
-  $('#fp').onclick=()=>{fs=Math.min(48,fs+2);localStorage.setItem('fs',fs);$('#qt').style.setProperty('--fs',fs+'px')};
-  $('#bm').onclick=()=>{
-    let m=JSON.parse(localStorage.getItem('bookmarks')||'[]');
-    if(m.includes(page)){m=m.filter(x=>x!==page);toast('شيلنا العلامة من الصفحة '+ar(page))}
-    else{m.push(page);m.sort((a,b)=>a-b);toast('علّمنا صفحة '+ar(page)+' ⭐')}
-    localStorage.setItem('bookmarks',JSON.stringify(m));$('#bm').textContent=m.includes(page)?'⭐':'☆';
-  };
-  try{
-    const key='p'+page;let d=localStorage.getItem(key);
-    if(!d){
-      const r=await fetch(`https://api.alquran.cloud/v1/page/${page}/quran-uthmani`);
-      if(!r.ok)throw 0;
-      d=JSON.stringify((await r.json()).data.ayahs.map(a=>({t:a.text,n:a.numberInSurah,s:a.surah.name,f:a.numberInSurah===1,j:a.juz})));
-      try{localStorage.setItem(key,d)}catch{} /* لو امتلأت الذاكرة نكمل بدون تخزين */
-    }
-    ayahs=JSON.parse(d);
-    $('#juz').textContent='الجزء '+ar(ayahs[0]?.j||1);
-    $('#qt').innerHTML=ayahs.map((a,i)=>(a.f?`<div style="text-align:center;color:var(--gold);margin-top:6px">﴿ ${esc(a.s)} ﴾</div>`:'')+`<span class="ayah" data-i="${i}">${esc(a.t)} <b>﴿${ar(a.n)}﴾</b></span> `).join('');
-    $('#qt').onclick=e=>{const sp=e.target.closest('.ayah');if(!sp)return;
-      const a=ayahs[+sp.dataset.i];navigator.clipboard?.writeText(`${a.t} ﴿${a.n}﴾`).then(()=>toast('انحفظت الآية 📋')).catch(()=>toast('ما قدرنا ننسخ'))};
-  }catch{
-    $('#qt').innerHTML=`<p class="center mute" style="font-family:'Readex Pro'">تعذّر تحميل الصفحة.<br>تأكد من الاتصال وجرّب مرة ثانية.</p><button class="main full" id="rt2">إعادة المحاولة</button>`;
-    $('#rt2').onclick=()=>reader(page);
+const mem$={};
+async function getPage(n){
+  if(mem$[n])return mem$[n];
+  let d=JP(LS('q'+n));
+  if(!d){
+    const r=await fetch(`${API}page/${n}/quran-uthmani`);if(!r.ok)throw 0;
+    d=(await r.json()).data.ayahs.map(a=>[a.text,a.numberInSurah,a.surah.name,a.numberInSurah===1,a.number,a.juz]);
+    LS('q'+n,JSON.stringify(d));
   }
-  if(me)setDoc(doc(db,'users',me.uid),{lastPage:page},{merge:true}).catch(()=>{});
+  return mem$[n]=d;
 }
-/* حدود تقريبية للأجزاء للعرض المبدئي فقط (القفزة الدقيقة عبر الـ API) */
-function juzStart(j){return [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582][j-1]||1}
-async function jumpJuz(j){try{const r=await fetch(`https://api.alquran.cloud/v1/juz/${j}/quran-uthmani`);reader((await r.json()).data.ayahs[0].page)}catch{toast('تعذّر الانتقال، تأكد من الاتصال')}}
-async function jumpSurah(s){if(!s)return;try{
-  const k='sp'+s;let p=localStorage.getItem(k);
-  if(!p){const r=await fetch(`https://api.alquran.cloud/v1/surah/${s}/quran-uthmani`);p=(await r.json()).data.ayahs[0].page;try{localStorage.setItem(k,p)}catch{}}
-  reader(+p)}catch{toast('تعذّر الانتقال، تأكد من الاتصال')}}
+async function reader(n){
+  stop();
+  S.page=wrap(n);LS('lastPage',S.page);saveUser();
+  const v=$('#v-read'),w=S.wird,inW=w&&me&&(w.end===S.page);
+  const marked=S.bm.includes(S.page);
+  v.innerHTML=`<div class="row" style="margin:12px 0"><button class="ic" data-a="nx" aria-label="التالية">›</button>
+   <div style="text-align:center"><b>صفحة ${ar(S.page)}</b><br><small id="pinfo">&nbsp;</small></div><button class="ic" data-a="pv" aria-label="السابقة">‹</button></div>
+  <div class="quran" id="qt" style="--fs:${S.fs}px"><div class="mute">جاري التحميل…</div></div>
+  ${inW?`<button class="main full" data-a="rdone" ${w.done?'disabled':''}>${w.done?'تم تسجيل وردك اليوم ✓':'وصلت لنهاية وردك، سجّل الإنجاز'}</button>`:''}
+  <div class="row" style="margin-top:12px">
+   <button class="ic" data-a="fm" aria-label="تصغير الخط">أ−</button><button class="ic" data-a="fp" aria-label="تكبير الخط">أ+</button>
+   <button class="ic" data-a="bm" aria-label="علامة">${marked?'★':'☆'}</button>
+   <button class="ic" data-a="play" id="pl" aria-label="استماع">▶</button>
+   <button class="ic" data-a="jump" aria-label="انتقال">☰</button></div>`;
+  const qt=$('#qt');let x0=0;
+  qt.ontouchstart=e=>x0=e.touches[0].clientX;
+  qt.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>80)reader(S.page+(dx<0?1:-1))};
+  const cur=S.page;
+  try{
+    const d=await getPage(cur);if(S.page!==cur)return;
+    qt.innerHTML=d.map(([t,k,s,first,g])=>(first?`<div class="sn">${esc(s)}</div>`:'')+`<span class="ay" data-a="ay" data-n="${g}" data-k="${k}">${esc(t)} <b>﴿${ar(k)}﴾</b></span> `).join('');
+    const names=[...new Set(d.map(a=>a[2].replace('سورة','').trim()))];
+    $('#pinfo').textContent=`الجزء ${ar(d[0][5])} · ${names.join('، ')}`;
+    getPage(wrap(cur+1)).catch(()=>{});
+  }catch{qt.innerHTML='<p>تعذّر تحميل الصفحة. تأكد من الاتصال.</p><button data-a="retry" class="full">إعادة المحاولة</button>'}
+  try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}
+}
+
+/* ---------- الاستماع ---------- */
+const au=new Audio();let q=[],qi=0;
+function stop(){au.pause();au.onended=null;document.querySelectorAll('.ay.on').forEach(e=>e.classList.remove('on'));const b=$('#pl');if(b)b.textContent='▶'}
+async function play(from){
+  if(!au.paused&&!from){return stop()}
+  stop();
+  try{
+    if(q.page!==S.page){const r=await(await fetch(`${API}page/${S.page}/ar.alafasy`)).json();q=r.data.ayahs.map(a=>({n:a.number,u:a.audio}));q.page=S.page}
+    qi=from?Math.max(0,q.findIndex(x=>x.n==from)):0;
+    const step=()=>{
+      document.querySelectorAll('.ay.on').forEach(e=>e.classList.remove('on'));
+      const el=document.querySelector(`.ay[data-n="${q[qi].n}"]`);el?.classList.add('on');el?.scrollIntoView({block:'center',behavior:'smooth'});
+      au.src=q[qi].u;au.play().catch(()=>{toast('تعذّر تشغيل الصوت');stop()});
+      au.onended=()=>{if(++qi<q.length)step();else stop()};
+    };
+    $('#pl').textContent='⏸';step();
+  }catch{toast('تعذّر تحميل التلاوة')}
+}
+
+/* ---------- التسبيح ---------- */
+const ZK=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','اللهم صلِّ على محمد'];
+function dhikr(){
+  const st=JP(LS('ts'),{i:0,c:0,day:day(),tot:0});if(st.day!==day()){st.day=day();st.tot=0}
+  const draw=()=>{$('#v-dhikr').innerHTML=`<h1 style="margin:14px 0">التسبيح</h1><div class="card" style="text-align:center">
+   <select id="zs">${ZK.map((z,i)=>`<option value="${i}" ${i===st.i?'selected':''}>${z}</option>`).join('')}</select>
+   <button class="tsb" data-a="tap" aria-label="سبّح"><span>${ar(st.c)}</span><small>من ٣٣</small></button>
+   <small>مجموع اليوم: ${ar(st.tot)}</small><button class="full" data-a="zr">تصفير العدّاد</button></div>`;
+   $('#zs').onchange=e=>{st.i=+e.target.value;st.c=0;LS('ts',JSON.stringify(st));draw()}};
+  A.tap=()=>{st.c++;st.tot++;if(st.c%33===0){navigator.vibrate?.([60,40,60]);st.c=0;toast('أتممت ٣٣ 🤍')}else navigator.vibrate?.(8);LS('ts',JSON.stringify(st));
+   $('.tsb span').textContent=ar(st.c);$('#v-dhikr small:last-of-type')&&0};
+  A.zr=()=>{st.c=0;LS('ts',JSON.stringify(st));draw()};
+  draw();
+}
 
 /* ---------- حسابي ---------- */
-async function profile(){
-  const v=$('#v-me');
-  v.innerHTML=`<h1 style="margin:14px 0">حسابي</h1>
-  <div class="glass card center"><div style="font-size:44px;margin-bottom:4px">${esc((me.displayName||'خ').trim()[0])}</div>
-   <b>${esc(me.displayName||'')}</b><p class="mute">${esc(me.email)}</p>
-   <div class="grid2" style="margin-top:10px" id="stats"><div class="stat skel" style="height:60px"></div><div class="stat skel" style="height:60px"></div><div class="stat skel" style="height:60px"></div><div class="stat skel" style="height:60px"></div></div></div>
-  <div class="glass card"><h2>⭐ علاماتي بالمصحف</h2><div id="bml"><p class="mute">لا يوجد علامات بعد. افتح المصحف واضغط ☆</p></div></div>
-  <div class="glass card"><small>آخر صفحة قرأتها: ${ar(page)} · خط المصحف: ${ar(fs)}</small>
-   <button class="full" id="out">تسجيل الخروج</button></div>`;
-  $('#out').onclick=()=>signOut(auth);
-  const bm=JSON.parse(localStorage.getItem('bookmarks')||'[]');
-  $('#bml').innerHTML=bm.length?bm.map(p=>`<div class="row" style="padding:6px 0;border-bottom:1px solid rgb(255 255 255/.08)"><span>صفحة ${ar(p)}</span><button data-p="${p}" style="padding:4px 14px">فتح</button></div>`).join(''):$('#bml').innerHTML;
-  $('#bml').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{page=+b.dataset.p;tab('read')});
-  try{
-    const rs=await getDocs(query(collection(db,'rooms'),where('members','array-contains',me.uid)));
-    let tot=0,khat=0,streak=0,doneToday=0;
-    for(const r of rs.docs){const m=await getDoc(doc(r.ref,'members',me.uid));if(!m.exists())continue;
-      const d=m.data();tot+=d.pagesRead||0;khat+=Math.floor((d.pagesRead||0)/PAGES);streak=Math.max(streak,d.streak||0);
-      if(d.lastDay===day()&&d.todayPages>=r.data().dailyPages)doneToday++}
-    $('#stats').innerHTML=`<div class="stat"><b>${ar(tot)}</b><small>صفحة مقروءة</small></div>
-     <div class="stat"><b>${ar(khat)}</b><small>ختمة كاملة</small></div>
-     <div class="stat"><b>🔥 ${ar(streak)}</b><small>أطول سلسلة</small></div>
-     <div class="stat"><b class="${doneToday?'ok':''}">${ar(doneToday)}</b><small>ورد اليوم ✓</small></div>`;
-  }catch{$('#stats').innerHTML='<p class="mute">تعذّر تحميل الإحصائيات</p>'}
+function profile(){
+  const th=document.documentElement.dataset.th;
+  $('#v-me').innerHTML=`<h1 style="margin:14px 0">حسابي</h1>
+  <div class="card"><small>${esc(me.email)}</small>
+   <input id="dn" value="${esc(me.displayName||'')}" placeholder="اسمك الظاهر للأعضاء" maxlength="30">
+   <button class="full" data-a="sname">حفظ الاسم</button></div>
+  <div class="card"><h2>المظهر</h2><button class="full" data-a="th">${THN[th]} · تبديل</button></div>
+  <div class="card"><h2>علاماتي</h2>${S.bm.length?[...S.bm].sort((a,b)=>a-b).map(p=>`<span class="chip" data-a="pg" data-p="${p}">صفحة ${ar(p)}</span>`).join(''):'<p class="mute">اضغط ☆ في المصحف لحفظ علامة.</p>'}
+   <p class="mute" style="margin-top:8px">آخر صفحة قرأتها: ${ar(S.page)}</p>
+   <button class="main full" data-a="resume">تابع القراءة</button></div>
+  <button class="full" data-a="out">تسجيل الخروج</button>`;
 }
+
+/* ---------- الأوامر (event delegation) ---------- */
+const A={
+  login:()=>tryAuth(()=>signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value)),
+  signup:()=>tryAuth(()=>createUserWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value)),
+  google:()=>tryAuth(()=>signInWithPopup(auth,new GoogleAuthProvider())),
+  reset:()=>tryAuth(async()=>{const e=$('#em').value.trim();if(!e){$('#aerr').textContent='اكتب بريدك أولاً';return}await sendPasswordResetEmail(auth,e);toast('أرسلنا رابط الاستعادة لبريدك')}),
+  open:t=>openRoom(t.dataset.id),
+  mk:async t=>{
+    const name=$('#rn').value.trim();if(!name){toast('اكتب اسم الغرفة');return}
+    t.disabled=true;
+    try{
+      const ref=await addDoc(collection(db,'rooms'),{name,public:$('#rt').value==='1',code:Math.random().toString(36).slice(2,8).toUpperCase(),
+        dailyPages:Math.max(1,Math.min(604,+$('#rd').value||20)),owner:me.uid,members:[me.uid],totalRead:0,createdAt:serverTimestamp()});
+      await setDoc(doc(ref,'members',me.uid),mkMember());openRoom(ref.id);
+    }catch{toast('تعذّر إنشاء الغرفة');t.disabled=false}
+  },
+  jn:async()=>{
+    const c=$('#jc').value.trim().toUpperCase();if(!c)return;
+    try{
+      const s=await getDocs(query(collection(db,'rooms'),where('code','==',c),limit(1)));
+      if(s.empty){$('#jerr').textContent='الرمز غير صحيح';return}
+      await joinRoom(s.docs[0].ref);openRoom(s.docs[0].id);
+    }catch{$('#jerr').textContent='تعذّر الانضمام'}
+  },
+  nx:()=>reader(S.page+1),pv:()=>reader(S.page-1),retry:()=>reader(S.page),
+  fm:()=>{S.fs=Math.max(18,S.fs-2);LS('fs',S.fs);$('#qt').style.setProperty('--fs',S.fs+'px')},
+  fp:()=>{S.fs=Math.min(52,S.fs+2);LS('fs',S.fs);$('#qt').style.setProperty('--fs',S.fs+'px')},
+  bm:t=>{const i=S.bm.indexOf(S.page);i<0?S.bm.push(S.page):S.bm.splice(i,1);LS('bm',JSON.stringify(S.bm));saveUser();t.textContent=i<0?'★':'☆';toast(i<0?'تم حفظ العلامة':'أُزيلت العلامة')},
+  play:()=>play(),
+  rdone:()=>finish(S.wird.rref).then(()=>{toast('تقبّل الله منك 🤍');openRoom(S.wird.id)}).catch(()=>toast('تعذّر الحفظ')),
+  ay:async t=>{
+    const n=t.dataset.n;$('#sb').innerHTML=`<h2>الآية ${ar(t.dataset.k)} · التفسير الميسّر</h2><div class="taf mute">جاري التحميل…</div>
+     <button class="main full" data-a="pfrom" data-n="${n}">استمع من هذه الآية</button>`;show('#sh');
+    try{const r=await(await fetch(`${API}ayah/${n}/ar.muyassar`)).json();$('#sb .taf').textContent=r.data.text;$('#sb .taf').classList.remove('mute')}
+    catch{$('#sb .taf').textContent='تعذّر تحميل التفسير.'}
+  },
+  pfrom:t=>{show('#sh',false);play(t.dataset.n)},
+  closesh:(t,e)=>{if(e.target.id==='sh')show('#sh',false)},
+  jump:async()=>{
+    $('#sb').innerHTML=`<h2>الانتقال</h2><small>الجزء</small><select id="jj"><option value="">—</option>${JUZ.map((p,i)=>`<option value="${p}">الجزء ${ar(i+1)}</option>`).join('')}</select>
+     <small>السورة</small><select id="js"><option value="">جاري التحميل…</option></select>
+     <small>رقم الصفحة</small><input id="jp" type="number" min="1" max="604" inputmode="numeric" placeholder="١ - ٦٠٤">
+     <button class="main full" data-a="jgo">انتقال</button>`;show('#sh');
+    $('#jj').onchange=e=>e.target.value&&(S.page=+e.target.value,show('#sh',false),reader(S.page));
+    try{
+      let L=JP(LS('surahs'));if(!L){L=(await(await fetch(API+'surah')).json()).data.map(s=>[s.number,s.name]);LS('surahs',JSON.stringify(L))}
+      $('#js').innerHTML='<option value="">—</option>'+L.map(([n,s])=>`<option value="${n}">${ar(n)}. ${esc(s)}</option>`).join('');
+      $('#js').onchange=async e=>{if(!e.target.value)return;try{const r=await(await fetch(`${API}ayah/${e.target.value}:1`)).json();show('#sh',false);reader(r.data.page)}catch{toast('تعذّر الانتقال')}};
+    }catch{$('#js').innerHTML='<option>تعذّر التحميل</option>'}
+  },
+  jgo:()=>{const p=+$('#jp').value;if(p>=1&&p<=PAGES){show('#sh',false);reader(p)}},
+  pg:t=>{S.page=+t.dataset.p;tab('read')},resume:()=>tab('read'),
+  sname:async()=>{try{await updateProfile(auth.currentUser,{displayName:$('#dn').value.trim()});toast('تم حفظ الاسم')}catch{toast('تعذّر الحفظ')}},
+  th:()=>{theme(THEMES[(THEMES.indexOf(document.documentElement.dataset.th)+1)%3]);profile()},
+  out:()=>signOut(auth)
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)A[t.dataset.a]?.(t,e)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#auth').classList.contains('hide'))A.login()});
+$('#sh').addEventListener('click',e=>{if(e.target.id==='sh')show('#sh',false)});
+$('#pn')?.addEventListener('change',()=>{});
 </script>
 </body>
 </html>
