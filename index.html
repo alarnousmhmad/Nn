@@ -13,6 +13,12 @@ button:not(nav button):not(.seg button):not(.step button):not(.grid button):acti
 .main:active{box-shadow:0 1px 0 #082d2f,0 2px 5px rgba(7,43,45,.14),inset 0 2px 4px rgba(0,0,0,.12)!important;}
 
 </style>
+<style>
+
+/* Phase 1 product features — settings, privacy, sharing */
+.ae-modal{position:fixed;inset:0;z-index:80;background:rgba(5,35,37,.42);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;padding:16px}.ae-panel{width:min(100%,520px);max-height:86vh;overflow:auto;border-radius:28px;background:var(--bg,#f6f7f3);padding:20px;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:aePanelIn .24s ease}.ae-panel h2{margin:0 0 16px}.ae-setting{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(13,59,62,.1)}.ae-setting:last-child{border:0}.ae-setting small{display:block;color:#73807c;margin-top:3px}.ae-toggle{width:48px;height:28px;min-height:28px;padding:0;border-radius:99px;background:#c8d1cd;box-shadow:none}.ae-toggle:after{content:"";display:block;width:20px;height:20px;margin:3px;border-radius:50%;background:#fff;transition:transform .2s}.ae-toggle.on{background:#0d3b3e}.ae-toggle.on:after{transform:translateX(-20px)}.ae-share-card{padding:20px;border-radius:22px;background:linear-gradient(135deg,#0d3b3e,#155b59);color:#fff;text-align:center;margin:12px 0}.ae-share-card b{font-size:27px;color:#f0cd8d}.ae-close{width:100%;margin-top:10px}.ae-link{display:block;border:0;background:none;box-shadow:none;color:#a36d32;padding:8px 0;min-height:auto}.ae-danger{color:#a94435}.ae-install{display:none!important}@keyframes aePanelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+</style>
 </head><body><main class="wrap" id="view"></main><nav class="hide"><div><i class="lens"></i><button data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>الرئيسية</button><button data-t="rooms"><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-8 12-8 12 0M16 5a3 3 0 010 6M18 14q3 1 3 6"/></svg>الغرف</button><button data-t="read"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14"/></svg>المصحف</button><button data-t="me"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-9 16-9 16 0"/></svg>حسابي</button></div></nav><div id="msg" role="status"></div><script>
 (() => {
   var __defProp = Object.defineProperty;
@@ -15470,6 +15476,22 @@ SPDX-License-Identifier: Apache-2.0
   document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const dot=document.createElement('i');dot.className='ae-ripple';dot.style.cssText=`width:28px;height:28px;left:${x-14}px;top:${y-14}px`;b.append(dot);setTimeout(()=>dot.remove(),500);if(view.querySelector('#qt')){localStorage.setItem('athar.sessions',Number(localStorage.getItem('athar.sessions')||0)+1)}});
   addEventListener('offline',()=>flash('أنت غير متصل — سنعرض المحفوظ محليًا',true));addEventListener('online',()=>flash('عاد الاتصال بالإنترنت'));
   document.addEventListener('keydown',e=>{if(!view.querySelector('#qt'))return;if(e.key==='ArrowLeft')document.querySelector('#nx')?.click();if(e.key==='ArrowRight')document.querySelector('#pv')?.click();if(e.key==='n')document.querySelector('#nt')?.click()});
+})();
+
+</script>
+<script>
+(function(){
+  const view=document.querySelector('#view');if(!view)return;let deferredInstall=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+  const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const page=()=>Number(localStorage.getItem('khatma.page')||1);
+  function modal(inner){const m=document.createElement('div');m.className='ae-modal';m.innerHTML='<div class="ae-panel" role="dialog" aria-modal="true">'+inner+'</div>';m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.append(m);return m}
+  function privacy(){const m=modal('<h2>الخصوصية</h2><p>يحفظ أثر بيانات الحساب والتقدم والغرف في Firebase لتشغيل المزامنة بين أجهزتك. لا نبيع بياناتك ولا نستخدمها للإعلانات.</p><p>يُستخدم API خارجي لجلب نص القرآن عند القراءة، وقد يعمل الحفظ المحلي عند انقطاع الاتصال.</p><p>يمكنك طلب حذف حسابك وبياناتك من إعدادات الحساب أو عبر مالك التطبيق.</p><button class="ae-close">فهمت</button>')}
+  function settings(){const m=modal('<h2>الإعدادات</h2><div class="ae-setting"><span><b>الوضع الليلي</b><small>راحة أكبر للعين أثناء القراءة</small></span><button class="ae-toggle '+(document.body.classList.contains('night')?'on':'')+'" id="aeNight">تبديل</button></div><div class="ae-setting"><span><b>حجم خط المصحف</b><small>يتحكم بحجم النص أثناء القراءة</small></span><span class="row"><button id="aeMinus">أ−</button><b id="aeFs">'+(localStorage.getItem('khatma.fs')||27)+'</b><button id="aePlus">أ+</button></span></div><div class="ae-setting"><span><b>تثبيت التطبيق</b><small>استخدم أثر كتطبيق على جهازك</small></span><button id="aeInstall" '+(deferredInstall?'':'disabled')+'>تثبيت</button></div><button class="ae-link" id="aePrivacy">سياسة الخصوصية</button><button class="ae-close" id="aeDone">إغلاق</button>');
+    m.querySelector('#aeNight').onclick=()=>{document.body.classList.toggle('night');m.querySelector('#aeNight').classList.toggle('on',document.body.classList.contains('night'));localStorage.setItem('athar.night',document.body.classList.contains('night'))};const fs=()=>Number(localStorage.getItem('khatma.fs')||27);const show=()=>m.querySelector('#aeFs').textContent=fs();m.querySelector('#aeMinus').onclick=()=>{localStorage.setItem('khatma.fs',Math.max(18,fs()-2));show()};m.querySelector('#aePlus').onclick=()=>{localStorage.setItem('khatma.fs',Math.min(48,fs()+2));show()};m.querySelector('#aeInstall').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;m.remove()}};m.querySelector('#aePrivacy').onclick=privacy;m.querySelector('#aeDone').onclick=()=>m.remove()
+  }
+  function share(){const text='أترك أثري اليوم في تطبيق أثر — وصلت إلى '+ar(Math.round(page()/6.04))+'٪ من الختمة.';if(navigator.share)navigator.share({title:'أثر',text}).catch(()=>{});else navigator.clipboard?.writeText(text)}
+  function inject(){const t=view.textContent||'';if(t.includes('حسابي')&&!view.querySelector('#aeSettings')){const out=view.querySelector('#out');if(out){const b=document.createElement('button');b.id='aeSettings';b.className='full';b.textContent='الإعدادات';out.before(b);b.onclick=settings;const sh=document.createElement('button');sh.id='aeShareAccount';sh.className='full';sh.textContent='مشاركة إنجازي';b.after(sh);sh.onclick=share}}if(t.includes('تابع من حيث وقفت')&&!view.querySelector('#aeShareHome')){const h=view.querySelector('.ae-achievements');if(h){const b=document.createElement('button');b.id='aeShareHome';b.className='full';b.textContent='مشاركة تقدمي';h.after(b);b.onclick=share}}}
+  new MutationObserver(inject).observe(view,{childList:true,subtree:true});inject();if(localStorage.getItem('athar.night')==='true')document.body.classList.add('night');
 })();
 
 </script>
