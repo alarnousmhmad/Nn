@@ -15440,4 +15440,37 @@ SPDX-License-Identifier: Apache-2.0
 */
 /*! Capacitor: https://capacitorjs.com/ - MIT License */
 
-</script></body></html>
+</script>
+<style>
+
+/* Athar legendary UX layer — kept inside index.html */
+.ae-status{position:fixed;top:12px;left:12px;z-index:60;padding:6px 11px;border-radius:999px;font-size:11px;background:rgba(255,255,255,.78);color:#0d3b3e;box-shadow:0 5px 18px rgba(13,59,62,.1);backdrop-filter:blur(12px);opacity:0;transform:translateY(-8px);transition:.25s}.ae-status.show{opacity:1;transform:none}.ae-status.offline{color:#8a5421;background:#fff5df}.ae-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.ae-stat{padding:12px 8px;border-radius:18px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.48));border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(13,59,62,.07)}.ae-stat b{display:block;font-size:20px;color:#0d3b3e}.ae-stat small{font-size:10px;color:#6a7774}.ae-achievements{display:flex;gap:8px;overflow:auto;padding:2px 1px 8px}.ae-badge{min-width:74px;padding:10px 7px;text-align:center;border-radius:16px;background:#fff8e9;border:1px solid #e8c98e;color:#7b5a2c;font-size:11px}.ae-badge b{display:block;font-size:19px;margin-bottom:3px}.ae-progress{height:9px;border-radius:99px;background:rgba(13,59,62,.1);overflow:hidden;margin:9px 0 5px}.ae-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c98f43,#efd092);transition:width .5s ease}.ae-tip{padding:12px 14px;margin:12px 0;border-radius:17px;background:linear-gradient(135deg,#0d3b3e,#145b5a);color:#fff;box-shadow:0 10px 24px rgba(13,59,62,.16)}.ae-tip small{opacity:.8}.ae-tip b{display:block;margin-bottom:4px}.ae-reader-tools{display:flex;justify-content:center;gap:6px;margin:5px 0 9px;font-size:11px;color:#71807b}.ae-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:aeRipple .45s ease-out;pointer-events:none}.ae-loading{padding:18px;text-align:center;color:#75817d}.ae-skeleton{height:12px;border-radius:8px;background:linear-gradient(90deg,#edf1ed,#fff,#edf1ed);background-size:200% 100%;animation:aeShimmer 1.2s infinite}@keyframes aeRipple{to{transform:scale(3);opacity:0}}@keyframes aeShimmer{to{background-position:-200% 0}}@media(max-width:420px){.ae-summary{gap:6px}.ae-stat{padding:10px 4px}.ae-stat b{font-size:18px}}
+
+</style>
+<script>
+
+(function(){
+  const view=document.querySelector('#view'); if(!view)return;
+  const status=document.createElement('div');status.className='ae-status';document.body.append(status);
+  const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  const page=()=>Math.max(1,Math.min(604,Number(localStorage.getItem('khatma.page')||1)));
+  const pct=()=>Math.round(page()/6.04);
+  function flash(t,offline=false){status.textContent=t;status.className='ae-status show'+(offline?' offline':'');clearTimeout(flash.t);flash.t=setTimeout(()=>status.classList.remove('show'),2600)}
+  function summary(){const p=page(),percent=pct(),days=Number(localStorage.getItem('athar.days')||0),sessions=Number(localStorage.getItem('athar.sessions')||0);return `<div class="ae-summary"><div class="ae-stat"><b>${ar(percent)}٪</b><small>تقدمك</small></div><div class="ae-stat"><b>${ar(days)}</b><small>يوم استمرارية</small></div><div class="ae-stat"><b>${ar(sessions)}</b><small>جلسة قراءة</small></div></div><div class="ae-progress"><i style="width:${percent}%"></i></div><small style="color:#71807b">الصفحة ${ar(p)} من ٦٠٤</small>`}
+  function badges(){const p=page(),days=Number(localStorage.getItem('athar.days')||0);return `<div class="ae-achievements"><div class="ae-badge"><b>🌱</b>البداية</div><div class="ae-badge"><b>${days>=7?'🔥':'○'}</b>٧ أيام</div><div class="ae-badge"><b>${p>=60?'📖':'○'}</b>جزء كامل</div><div class="ae-badge"><b>${p>=604?'🏆':'○'}</b>ختمة</div></div>`}
+  function enhance(){
+    const text=view.textContent||'';
+    if(text.includes('أكمل وردك')&&!view.querySelector('.ae-tip')){const hero=view.querySelector('.hero');if(hero)hero.insertAdjacentHTML('afterend','<div class="ae-tip"><b>قليلٌ دائم، يترك أثراً</b><small>ابدأ بخطوة صغيرة اليوم، ودع الاستمرارية تصنع الفرق.</small></div>')}
+    if(text.includes('تابع من حيث وقفت')&&!view.querySelector('.ae-summary')){const h=view.querySelector('h1');if(h)h.insertAdjacentHTML('afterend',summary()+badges())}
+    if(text.includes('حسابي')&&!view.querySelector('.ae-summary')){const cards=view.querySelectorAll('.card');const target=cards[0];if(target)target.insertAdjacentHTML('afterend',summary()+badges())}
+    if(text.includes('جارٍ التحميل')&&!view.querySelector('.ae-loading')){const q=view.querySelector('#qt');if(q)q.innerHTML='<div class="ae-loading"><div class="ae-skeleton"></div><br>جارٍ تجهيز صفحتك…</div>'}
+    if(text.includes('صفحة')&&view.querySelector('#qt')&&!view.querySelector('.ae-reader-tools')){view.querySelector('#qt').insertAdjacentHTML('beforebegin',`<div class="ae-reader-tools">مرر يمينًا ويسارًا للتنقل · التقدم ${ar(pct())}٪</div>`)}
+  }
+  const mo=new MutationObserver(()=>requestAnimationFrame(enhance));mo.observe(view,{childList:true,subtree:true});enhance();
+  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const dot=document.createElement('i');dot.className='ae-ripple';dot.style.cssText=`width:28px;height:28px;left:${x-14}px;top:${y-14}px`;b.append(dot);setTimeout(()=>dot.remove(),500);if(view.querySelector('#qt')){localStorage.setItem('athar.sessions',Number(localStorage.getItem('athar.sessions')||0)+1)}});
+  addEventListener('offline',()=>flash('أنت غير متصل — سنعرض المحفوظ محليًا',true));addEventListener('online',()=>flash('عاد الاتصال بالإنترنت'));
+  document.addEventListener('keydown',e=>{if(!view.querySelector('#qt'))return;if(e.key==='ArrowLeft')document.querySelector('#nx')?.click();if(e.key==='ArrowRight')document.querySelector('#pv')?.click();if(e.key==='n')document.querySelector('#nt')?.click()});
+})();
+
+</script>
+</body></html>
